@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🦴 Prehistory</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F0F7F4;--ink:#1A1A2E;--c1:#E85D75;--c2:#2E8B8B;--c3:#7B68AE;--c4:#FFD166;--ok:#52B788;--ko:#E85D75;--terra:#D4774B;--shadow:0 8px 32px rgba(0,0,0,.10)}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;padding:max(12px,env(safe-area-inset-top)) 14px 40px;font-size:17px}
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(ellipse at 12% 22%,rgba(232,93,117,.06) 0%,transparent 55%),radial-gradient(ellipse at 88% 72%,rgba(46,139,139,.07) 0%,transparent 55%),radial-gradient(ellipse at 50% 88%,rgba(123,104,174,.05) 0%,transparent 50%);pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:920px;margin:0 auto}
+[hidden]{display:none!important}
+h1,h2,h3,.tabs button,.btn,.chip,.lbl,.big,.sent,.top,.res .n,.chips span,.back{font-family:'Fredoka One',cursive;font-weight:400}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;padding:8px 18px;background:#fff;color:#999;border:2.5px solid #E8E8E8;border-radius:50px;text-decoration:none;box-shadow:0 3px 0 #E8E8E8;transition:all .2s;margin-bottom:6px}
+.back:hover{border-color:var(--c2);color:var(--c2);transform:translateY(-2px)}
+header{text-align:center;padding:10px 0}
+.em{font-size:2.4rem}
+h1{margin:4px 0;font-size:clamp(1.8rem,5.5vw,2.8rem);color:var(--c1);text-shadow:3px 3px 0 rgba(232,93,117,.15)}
+header p{font-size:.92rem;color:#999;margin:3px 0 10px;font-weight:700}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chips span{font-size:.78rem;padding:5px 13px;border-radius:50px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08);color:#BBB;border:2px solid #EEE}
+.chips b{color:var(--ink);font-weight:400}
+.tabs{display:flex;gap:8px;justify-content:center;margin:12px 0 16px;flex-wrap:wrap}
+.tabs button{flex:1 1 0;font-size:.93rem;padding:12px 14px;border:0;border-radius:50px;cursor:pointer;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.12);position:relative;top:0;opacity:.62;transition:all .25s}
+.tabs button:nth-child(1){background:var(--c2)}.tabs button:nth-child(2){background:var(--c1)}.tabs button:nth-child(3){background:var(--c3)}
+.tabs button.on{opacity:1;transform:scale(1.04)}
+.tabs button:active{top:4px;box-shadow:none}
+.card{background:#fff;border-radius:22px;padding:20px;box-shadow:var(--shadow);margin-bottom:15px;border:3px solid rgba(46,139,139,.22)}
+.card h3{margin:0 0 8px;font-size:1.2rem}
+.rule{border:3px solid color-mix(in srgb,var(--c) 30%,transparent);border-left:10px solid var(--c)}
+.rule h3{color:var(--c)}
+.rule p{margin:4px 0;font-weight:700;color:#666;font-size:.95rem}
+.card p{font-weight:700;color:#666;line-height:1.6}
+.ex{font-size:1.25rem!important;font-weight:800!important;color:var(--ink)!important}
+.t{background:rgba(255,209,102,.5);border-radius:8px;padding:0 .2em;box-shadow:inset 0 -4px 0 var(--c1);font-weight:900}
+i{opacity:.45;font-style:normal;margin:0 .1em}
+.tipbox{background:rgba(255,209,102,.15);border-left:4px solid var(--c4);border-radius:0 14px 14px 0;padding:12px 16px;font-weight:700;color:#7a6020;margin:14px 0;font-size:.92rem}
+.btn{border:0;font-size:1rem;color:#fff;background:linear-gradient(135deg,var(--c1),var(--terra));border-radius:50px;padding:13px 26px;cursor:pointer;box-shadow:0 4px 0 rgba(232,93,117,.35);position:relative;top:0;transition:all .2s}
+.btn:hover{transform:translateY(-2px)}.btn:active{top:4px;box-shadow:none}
+.btn.alt{background:var(--c2);box-shadow:0 4px 0 rgba(46,139,139,.35)}.btn.ghost{background:#fff;color:#888;border:2.5px solid #E8E8E8;box-shadow:0 3px 0 #E8E8E8}
+.btn:focus-visible,.chip:focus-visible,.tabs button:focus-visible,input:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
+.fl{display:flex;flex-wrap:wrap;gap:9px}
+.chip{font-size:.9rem;padding:11px 14px;border:3px solid #E8E8E8;border-radius:14px;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 #E0E0E0;position:relative;top:0;transition:all .2s;line-height:1.3}
+.chip:hover:not(:disabled){transform:translateY(-3px);border-color:var(--c2)}.chip:active:not(:disabled){top:3px;box-shadow:none}
+.chip.on{background:var(--c2);color:#fff;border-color:var(--c2);box-shadow:0 3px 0 #1e6a6a}
+.words .chip{font-size:.95rem}
+#det{min-height:84px;text-align:center;font-size:1.7rem;font-family:'Fredoka One',cursive;background:linear-gradient(135deg,rgba(46,139,139,.06),rgba(232,93,117,.04))!important;border-color:transparent}
+#det small{display:block;font-family:'Nunito',sans-serif;font-size:.85rem;font-weight:700;color:#888;margin-top:6px}
+.step{display:flex;align-items:center;gap:9px;background:#F5F5F5;border-radius:50px;padding:4px;width:max-content;font-family:'Fredoka One',cursive;font-size:1.2rem}
+.step span{min-width:40px;text-align:center}
+.step button{width:46px;height:46px;border:0;border-radius:50%;color:#fff;font-size:1.3rem;font-weight:900;cursor:pointer}
+.step button:first-child{background:var(--c1)}.step button:last-child{background:var(--ok)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px;gap:7px}
+#pts{padding:8px 15px;border-radius:50px;background:var(--c4);box-shadow:0 3px 0 rgba(0,0,0,.09)}
+.bar{height:12px;background:#EEE;border-radius:50px;margin-bottom:14px;overflow:hidden}.bar div{height:100%;background:linear-gradient(90deg,var(--c2),var(--ok));border-radius:50px;width:0;transition:width .4s}
+.lbl{margin:0 0 8px;font-size:1.15rem}
+#qa{background:linear-gradient(135deg,rgba(46,139,139,.07),rgba(232,93,117,.05));text-align:center}
+#qa .lbl{color:var(--c2)}
+.big{font-size:clamp(2rem,9vw,3rem);text-align:center;margin:10px 0 14px;color:var(--ink)}
+.sent{font-size:clamp(1.4rem,6vw,1.9rem);text-align:center;margin:8px 0;color:var(--ink)}
+.spk{border:0;background:var(--c4);border-radius:50%;width:48px;height:48px;font-size:1.4rem;cursor:pointer;vertical-align:middle;margin:0 3px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.spk:active{transform:translateY(2px);box-shadow:none}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:460px;margin:0 auto}
+.opts .chip{font-size:1.05rem;padding:16px 10px;min-height:62px;border-radius:16px;box-shadow:0 5px 0 #DCDCDC}
+.opts .chip.good,.chip.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts .chip.bad{background:var(--c1);border-color:var(--c1);color:#fff}
+.opts .chip:disabled{cursor:not-allowed}
+input[type=text]{width:100%;max-width:360px;font-family:'Fredoka One',cursive;font-size:1.3rem;padding:14px 18px;border:3.5px solid #E0E0E0;border-radius:16px;text-align:center;color:var(--ink);margin:8px auto;display:block;letter-spacing:1px}
+input[type=text]:focus{border-color:var(--c2);box-shadow:0 0 0 4px rgba(46,139,139,.12);outline:none}
+.fb{border-radius:22px;padding:18px;margin-top:14px;background:#fff;border:4px solid var(--c);box-shadow:var(--shadow)}
+.fb.ok{--c:var(--ok)}.fb.ko{--c:var(--ko)}
+.fb h3{margin:0 0 6px;color:var(--c)}.fb p{margin:6px 0;font-weight:700;color:#666;font-size:.92rem}.fb .ex{margin:6px 0}
+.res{text-align:center}.res .n{font-size:3.4rem;color:var(--c3)}
+.miss{text-align:left;font-weight:800;font-size:1.05rem;margin:10px 0}
+.pb{margin:12px 0;font-weight:800}.pb div.b{height:16px;background:#EEE;border-radius:50px;overflow:hidden;margin-top:4px}.pb div.b div{height:100%;background:linear-gradient(90deg,var(--c2),var(--ok))}
+.scene{position:relative;height:74px;background:linear-gradient(#e9f7ff,#e9f7ff 70%,#bfe8b0 70%);border-radius:16px;margin:8px 0;overflow:hidden}
+.scene span{position:absolute;top:14px;font-size:32px;transition:left .4s}
+.cap{font-size:.85rem;font-weight:700;color:#999;text-align:center}
+table{width:100%;border-collapse:collapse;text-align:center}th{font-size:.8rem;padding:4px;color:#999}td{padding:4px}td .chip{width:100%;padding:9px 4px}
+.k{color:var(--c1);font-weight:900}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.hdr-tools{display:flex;justify-content:center;margin-top:10px}
+.vbtn{font-family:'Fredoka One',cursive;font-size:.85rem;padding:7px 15px;border-radius:50px;border:2.5px solid #E8E8E8;background:#fff;color:#777;cursor:pointer;box-shadow:0 3px 0 #E8E8E8}
+.vbtn:hover{border-color:var(--c3);color:var(--c3)}
+#vpanel{margin-top:12px}
+#vpanel select{width:100%;font-family:'Nunito',sans-serif;font-weight:700;font-size:1rem;padding:10px 12px;border:3px solid #E0E0E0;border-radius:14px;background:#fff;color:var(--ink)}
+.vstat{font-weight:800;font-size:.9rem;margin:8px 0;padding:8px 12px;border-radius:12px}
+.vstat.good{background:rgba(82,183,136,.14);color:#2d7a55}.vstat.bad{background:rgba(232,93,117,.1);color:#b03a50}
+.center{justify-content:center}
+.sub{font-weight:700;color:#999;font-size:.88rem;margin:-2px 0 10px}
+.pg{display:inline-block;background:#F0F0F0;border-radius:50px;padding:2px 10px;font-size:.78rem;color:#888;font-weight:800;font-family:'Nunito',sans-serif;vertical-align:middle}
+.keyc p{font-size:1.02rem;color:#444}
+.emo{font-size:3.2rem;text-align:center;line-height:1.15;margin:4px 0}
+.qq{font-family:'Fredoka One',cursive;font-size:clamp(1.15rem,4.6vw,1.5rem);text-align:center;margin:8px 0 14px;line-height:1.35;color:var(--ink)}
+.spk.sm{width:38px;height:38px;font-size:1rem}
+/* ---------- escenas ---------- */
+.scene-wrap{position:relative;border-radius:18px;overflow:hidden;box-shadow:inset 0 0 0 3px rgba(0,0,0,.06);background:#eef}
+.scene-wrap svg{display:block;width:100%;height:auto}
+.hs{cursor:pointer;outline:none}
+.hs text,.deco{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;pointer-events:none}
+.hs .ring{fill:rgba(255,209,102,.28);stroke:#FFB703;stroke-width:2.5;transform-box:fill-box;transform-origin:center;animation:ring 1.7s ease-in-out infinite}
+.hs.found .ring{fill:rgba(82,183,136,.22);stroke:var(--ok);animation:none}
+.hs.sel .ring{stroke:var(--c3);stroke-width:4;fill:rgba(123,104,174,.22)}
+.hs:focus-visible .ring{stroke:var(--c3);stroke-width:4}
+.hs .chk{opacity:0}.hs.found .chk{opacity:1}
+@keyframes ring{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+.sinfo{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,rgba(46,139,139,.07),rgba(123,104,174,.06));border-radius:18px;padding:14px;margin-top:12px;min-height:86px}
+.sinfo .e{font-size:2.6rem;flex:none}
+.sinfo p{margin:0!important;font-size:1.05rem!important;color:var(--ink)!important;line-height:1.4!important}
+.sinfo small{display:block;color:#888;font-weight:700;font-size:.85rem;margin-top:3px}
+.sinfo.pop{animation:popin .35s cubic-bezier(.2,1.5,.4,1)}
+@keyframes popin{0%{transform:scale(.94);opacity:.4}100%{transform:scale(1);opacity:1}}
+.sprog{display:flex;align-items:center;gap:10px;margin-top:10px;font-family:'Fredoka One',cursive;font-size:.95rem;color:var(--c2)}
+.sprog .b{flex:1;height:12px;background:#EEE;border-radius:50px;overflow:hidden}.sprog .b div{height:100%;background:linear-gradient(90deg,var(--c2),var(--ok));transition:width .4s}
+.sdone{background:rgba(82,183,136,.14);color:#2d7a55;border-radius:14px;padding:10px 14px;font-weight:800;margin-top:10px;text-align:center}
+/* ---------- máquina del tiempo ---------- */
+.tm-screen{border-radius:20px;padding:18px 16px;text-align:center;transition:background .4s;min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tm-screen.paleo{background:linear-gradient(160deg,rgba(46,139,139,.16),rgba(46,139,139,.04))}
+.tm-screen.neo{background:linear-gradient(160deg,rgba(82,183,136,.2),rgba(82,183,136,.05))}
+.tm-screen.metal{background:linear-gradient(160deg,rgba(212,119,75,.2),rgba(212,119,75,.05))}
+.tm-year{font-family:'Fredoka One',cursive;font-size:1.05rem;padding:5px 14px;border-radius:50px;color:#fff;margin-bottom:6px}
+.tm-year.paleo{background:var(--c2)}.tm-year.neo{background:var(--ok)}.tm-year.metal{background:var(--terra)}
+.tm-emo{font-size:3.6rem;line-height:1.2;margin:4px 0;letter-spacing:6px}
+.tm-emo.pop{animation:popin .4s cubic-bezier(.2,1.5,.4,1)}
+.tm-txt{font-family:'Fredoka One',cursive;font-size:1.15rem;line-height:1.35;max-width:520px}
+.tm-es{font-weight:700;color:#888;font-size:.88rem;margin-top:4px}
+input[type=range]{width:100%;margin:16px 0 4px;accent-color:var(--c3);height:28px;cursor:pointer}
+.tm-bar{display:flex;height:30px;border-radius:10px;overflow:hidden}
+.tm-bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Fredoka One',cursive;font-size:.75rem;text-align:center;line-height:1}
+.tm-nav{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.tm-nav span{font-family:'Fredoka One',cursive;color:#aaa}
+.s1{background:var(--c2)}.s2{background:var(--ok)}.s3{background:var(--terra)}
+.tl.scale{display:flex;height:44px;border-radius:12px;overflow:hidden}
+.tl.scale div{display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Fredoka One',cursive;font-size:.8rem}
+.tl.scale .s2,.tl.scale .s3{min-width:3px}
+.nb{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:.78rem;text-align:center}
+.nb div{border-radius:10px;padding:7px 3px;font-weight:800;line-height:1.25}
+.nb .h{font-family:'Fredoka One',cursive;font-weight:400;color:#fff;font-size:.9rem}
+.nb .e{font-size:1.5rem;display:block}
+details{background:#FAFAFA;border-radius:14px;padding:10px 14px;margin:8px 0;font-weight:700;color:#666}
+summary{cursor:pointer;font-family:'Fredoka One',cursive;font-weight:400;color:var(--c3)}
+details p{margin:8px 0 2px!important}
+/* ---------- mapa mental ---------- */
+.mmc{display:block;width:max-content;max-width:100%;margin:4px auto 14px;color:#fff;font-family:'Fredoka One',cursive;font-size:1.35rem;padding:12px 26px;border-radius:50px;box-shadow:0 5px 0 rgba(0,0,0,.12)}
+.mmbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.mmb{border:3px dashed var(--bc);border-radius:18px;padding:12px;background:color-mix(in srgb,var(--bc) 6%,#fff)}
+.mmb h4{margin:0 0 8px;font-family:'Fredoka One',cursive;font-weight:400;color:var(--bc);font-size:1.1rem}
+.leaf{font-family:'Nunito',sans-serif;font-weight:800;font-size:.9rem;padding:7px 11px;border-radius:50px;border:2.5px solid color-mix(in srgb,var(--bc) 35%,#fff);background:#fff;color:var(--ink);cursor:pointer;margin:0 5px 6px 0;transition:all .2s}
+.leaf:hover{border-color:var(--bc);transform:translateY(-2px)}
+.leaf.on{background:var(--bc);color:#fff;border-color:var(--bc)}
+.mminfo{text-align:center;font-family:'Fredoka One',cursive;font-size:1.15rem;margin-top:10px;min-height:1.6em;color:var(--c3)}
+/* ---------- humanos ---------- */
+.hum{display:flex;align-items:flex-end;justify-content:space-around;gap:6px;padding:10px 0 0;border-bottom:4px solid #E9D3A6}
+.hum button{border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;font-family:'Fredoka One',cursive;font-size:.78rem;color:var(--ink);padding:4px;border-radius:14px;transition:all .2s}
+.hum button:hover,.hum button.on{background:rgba(123,104,174,.12)}
+.hum .fig{line-height:1}
+.hum .ic{font-size:1.1rem}
+.arrowcap{display:flex;justify-content:space-between;font-size:.78rem;font-weight:800;color:#aaa;margin:6px 2px 0}
+.detbox{min-height:70px;text-align:center;font-size:1.3rem;font-family:'Fredoka One',cursive;background:linear-gradient(135deg,rgba(46,139,139,.06),rgba(232,93,117,.04));border-radius:18px;padding:14px;margin:10px 0}
+.detbox small{display:block;font-family:'Nunito',sans-serif;font-size:.92rem;font-weight:700;color:#666;margin-top:6px;line-height:1.5}
+/* ---------- mini actividades / tiles ---------- */
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:480px;margin:0 auto}
+.tile{font-family:'Fredoka One',cursive;font-size:1rem;color:var(--ink);background:#fff;border:3px solid #E8E8E8;border-radius:18px;padding:12px 8px;cursor:pointer;box-shadow:0 5px 0 #DCDCDC;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;top:0;transition:all .15s}
+.tile span{font-size:2.2rem;line-height:1.1}
+.tile:hover:not(:disabled){transform:translateY(-3px);border-color:var(--c2)}
+.tile:active:not(:disabled){top:4px;box-shadow:none}
+.tile.good{background:var(--ok);border-color:var(--ok);color:#fff;box-shadow:0 5px 0 #3a9a6c}
+.tile.bad{background:var(--ko);border-color:var(--ko);color:#fff;box-shadow:0 5px 0 #c4455c}
+.tile:disabled{cursor:default}
+.tile:disabled:not(.good):not(.bad){opacity:.45}
+.tile.good::after,.tile.bad::after{position:absolute;top:-10px;right:-8px;width:30px;height:30px;border-radius:50%;background:#fff;font-size:1rem;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.tile.good::after{content:'✅'}.tile.bad::after{content:'❌'}
+.mini-top{display:flex;justify-content:space-between;align-items:center;font-family:'Fredoka One',cursive;color:#aaa;margin-bottom:4px}
+.mini-end{text-align:center;padding:10px}
+.mini-end .big{font-size:2.6rem}
+/* ---------- venn / switch / metales ---------- */
+.venn{position:relative;height:240px;max-width:540px;margin:12px auto 6px}
+.cir{position:absolute;top:0;width:62%;height:100%;border-radius:50%}
+.cir.a{left:0;background:rgba(46,139,139,.22)}.cir.b{right:0;background:rgba(82,183,136,.3)}
+.zone{position:absolute;top:10%;bottom:8%;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+.zone>b{font-family:'Fredoka One',cursive;font-weight:400;font-size:.9rem;margin-bottom:4px}
+.za{left:3%;width:31%}.zb{left:37%;width:26%}.zc{right:3%;width:31%}
+.zone .tag{background:#fff;border-radius:50px;padding:4px 10px;font-weight:800;font-size:.78rem;box-shadow:0 2px 6px rgba(0,0,0,.1);animation:popin .35s}
+.sw{display:flex;background:#F0F0F0;border-radius:50px;padding:5px;max-width:420px;margin:0 auto 12px}
+.sw button{flex:1;border:0;border-radius:50px;padding:10px;font-family:'Fredoka One',cursive;font-size:.95rem;cursor:pointer;background:transparent;color:#999;transition:all .25s}
+.sw button.on{color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.sw button.on[data-v=paleo]{background:var(--c2)}.sw button.on[data-v=neo]{background:var(--ok)}
+.pvn{display:grid;gap:8px}
+.pvn div{display:flex;align-items:center;gap:12px;background:#FAFAFA;border-radius:14px;padding:10px 12px;font-weight:800;color:#555}
+.pvn .ic{font-size:2rem;width:46px;text-align:center;flex:none}
+.pvn b{display:block;font-family:'Fredoka One',cursive;font-weight:400;color:var(--c3);font-size:.85rem}
+.pvn .v{animation:popin .35s}
+.forge{display:flex;align-items:flex-end;justify-content:center;gap:4px;margin:8px 0}
+.ingot{border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;font-family:'Fredoka One',cursive;color:var(--ink);font-size:.95rem;padding:6px;border-radius:14px}
+.ingot i{display:block;width:74px;height:40px;border-radius:10px 10px 6px 6px;opacity:1;box-shadow:inset 0 -8px 0 rgba(0,0,0,.18),inset 0 6px 0 rgba(255,255,255,.3),0 4px 0 rgba(0,0,0,.1);transform:perspective(80px) rotateX(18deg)}
+.ingot.on{background:rgba(212,119,75,.12)}
+.forge .ar{font-size:1.4rem;color:#ccc;margin-bottom:28px}
+.meter{display:flex;gap:4px;justify-content:center;margin-top:6px}
+.meter span{width:30px;height:10px;border-radius:5px;background:#E6E6E6}.meter span.on{background:var(--terra)}
+/* ---------- mapa ---------- */
+.map svg{display:block;width:100%;height:auto;background:#BFE3F5;border-radius:18px}
+.map .land{fill:#F6D9B8;stroke:#C9A27E;stroke-width:1.2}
+.map .pt{fill:#D9D9D9;stroke:#B5B5B5;stroke-width:1}
+.map .fr{fill:#D9D9D9}
+.map .zce{fill:rgba(46,139,139,.45)}.map .zib{fill:rgba(212,119,75,.5)}
+.map .zone-q{cursor:pointer;transition:fill .2s}
+.map .zone-q:hover{fill:rgba(123,104,174,.35)}
+.map .zone-q.good{fill:rgba(82,183,136,.6)}.map .zone-q.bad{fill:rgba(232,93,117,.55)}
+.map .mk{cursor:pointer}
+.map .mk circle{stroke:#fff;stroke-width:3;transition:all .2s}
+.map .mk.st circle{fill:#6C7A89}.map .mk.mt circle{fill:#B5651D}.map .mk.q circle{fill:var(--c3)}
+.map .mk.sel circle{stroke:var(--c4);stroke-width:5}
+.map .mk.good circle{fill:var(--ok)}.map .mk.bad circle{fill:var(--ko)}
+.map .mk text{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;pointer-events:none}
+.map .mk text.n{font-family:'Fredoka One',cursive;fill:#fff;font-size:13px}
+.map .lbl2{font-family:'Fredoka One',cursive;font-size:13px;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:3px;pointer-events:none}
+.legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:.82rem;color:#777;margin-top:8px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:4px}
+.sites{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.site{background:#FAFAFA;border-radius:16px;padding:12px 14px;border:3px solid #EEE;cursor:pointer;text-align:left;font-family:'Nunito',sans-serif;color:var(--ink);transition:all .2s}
+.site:hover{border-color:var(--c2);transform:translateY(-2px)}
+.site .e{font-size:1.9rem}.site b{display:block;font-family:'Fredoka One',cursive;font-weight:400;font-size:1rem;margin:2px 0}
+.site span{font-size:.82rem;font-weight:800;color:var(--c2)}
+.site p{margin:5px 0 0!important;font-size:.85rem!important;line-height:1.4!important}
+.story{display:flex;gap:14px;align-items:center}
+.story .e{font-size:3rem;flex:none;line-height:1.1;text-align:center}
+.xtra{display:inline-block;background:rgba(255,209,102,.4);color:#7a6020;border-radius:50px;padding:1px 8px;font-size:.72rem;font-weight:800}
+/* ---------- flashcards ---------- */
+.fc{perspective:1100px;height:250px;max-width:380px;margin:12px auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.fc-f{background:#fff;border:4px solid var(--fc)}
+.fc-b{background:var(--fc);color:#fff;transform:rotateY(180deg)}
+.fc-f .e{font-size:4rem;line-height:1.1}
+.fc-f .w{font-family:'Fredoka One',cursive;font-size:2rem;margin:6px 0}
+.fc-b .w{font-family:'Fredoka One',cursive;font-size:1.8rem}
+.fc-b p{color:#fff!important;font-size:1rem!important;margin:8px 0 0!important}
+.fc-k{position:absolute;top:12px;right:14px;font-size:1.3rem}
+.fc-hint{font-size:.8rem;font-weight:800;color:#bbb;margin-top:4px}
+.fc-nav{display:flex;align-items:center;justify-content:center;gap:16px;font-family:'Fredoka One',cursive;color:#999}
+.fc-nav button{width:50px;height:50px;border-radius:50%;border:0;background:#fff;box-shadow:0 3px 0 #E0E0E0;font-size:1.3rem;cursor:pointer;border:2.5px solid #E8E8E8}
+/* ---------- reto ---------- */
+.mtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:9px}
+.mtile{border:3px solid #E8E8E8;background:#fff;border-radius:18px;padding:10px 8px;cursor:pointer;text-align:center;box-shadow:0 4px 0 #E0E0E0;font-family:'Nunito',sans-serif;color:var(--ink);transition:all .2s;position:relative;top:0}
+.mtile .e{font-size:1.9rem;display:block}
+.mtile b{display:block;font-family:'Fredoka One',cursive;font-weight:400;font-size:.95rem;margin:3px 0 1px}
+.mtile small{font-weight:700;color:#999;font-size:.75rem;line-height:1.2;display:block}
+.mtile:hover:not(:disabled){transform:translateY(-3px);border-color:var(--c2)}
+.mtile.on{border-color:var(--c3);background:rgba(123,104,174,.1);box-shadow:0 4px 0 rgba(123,104,174,.4)}
+.mtile:disabled{opacity:.4;cursor:not-allowed}
+.trail{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}
+.trail span{width:22px;height:22px;border-radius:50%;background:#E6E6E6;display:flex;align-items:center;justify-content:center;font-size:.7rem;color:#fff;font-weight:900;transition:all .3s}
+.trail .ok{background:var(--ok)}.trail .ko{background:var(--ko)}
+.trail .cur{background:#fff;box-shadow:0 0 0 3px var(--c3);animation:ring 1.4s infinite}
+.tright{display:flex;gap:6px;align-items:center}
+#strk{font-family:'Fredoka One',cursive;padding:6px 12px;border-radius:50px;background:#FFE3D6;color:var(--terra)}
+#snd{width:42px;height:42px;padding:0;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+#qa{position:relative;transition:border-color .25s,box-shadow .25s,background .25s}
+#qa.qok{border-color:var(--ok);box-shadow:0 0 0 5px rgba(82,183,136,.25),var(--shadow);background:#F3FCF6}
+#qa.qko{border-color:var(--ko);box-shadow:0 0 0 5px rgba(232,93,117,.2),var(--shadow);background:#FFF6F8}
+#qa.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.stamp{position:absolute;top:-16px;right:-6px;width:58px;height:58px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:2.1rem;box-shadow:0 4px 12px rgba(0,0,0,.18);animation:stamp .5s cubic-bezier(.2,1.7,.4,1) both;pointer-events:none;z-index:2}
+@keyframes stamp{0%{transform:scale(0) rotate(-30deg)}100%{transform:scale(1) rotate(0)}}
+.tfb{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:460px;margin:0 auto}
+.tfb .tile{padding:16px 8px;font-size:1.2rem}
+.tfb .tile span{font-size:2.6rem}
+.ptiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:560px;margin:0 auto}
+.ptiles .tile{font-size:.82rem;padding:10px 4px;line-height:1.15}
+.ptiles .tile span{font-size:1.8rem}
+.ptiles .tile[data-v=paleo]{border-bottom:6px solid var(--c2)}.ptiles .tile[data-v=neo]{border-bottom:6px solid var(--ok)}.ptiles .tile[data-v=metal]{border-bottom:6px solid var(--terra)}
+.qtiles .tile{font-size:.98rem;padding:14px 10px;min-height:64px;justify-content:center;line-height:1.25}
+.qtiles.one{grid-template-columns:1fr}
+.ordw{position:relative;max-width:480px;margin:6px auto 12px;padding-left:34px}
+.ordw::before{content:'';position:absolute;left:13px;top:6px;bottom:6px;width:6px;border-radius:3px;background:linear-gradient(var(--c2),var(--ok),var(--terra))}
+.ordw .top,.ordw .bot{font-size:.75rem;font-weight:800;color:#aaa;margin:0 0 4px -30px;display:block}
+ol.ord{margin:0;padding:0;list-style:none;counter-reset:o}
+ol.ord li{counter-increment:o;background:#F5F5F5;border-radius:12px;padding:9px 12px;margin:6px 0;font-weight:800;text-align:left;display:flex;align-items:center;position:relative;min-height:44px;animation:popin .3s}
+ol.ord li::before{content:counter(o);position:absolute;left:-33px;width:26px;height:26px;border-radius:50%;background:var(--c3);color:#fff;text-align:center;line-height:26px;font-family:'Fredoka One',cursive;border:3px solid #fff}
+ol.ord li.ph{color:#bbb;border:3px dashed #ddd;background:transparent;animation:none}
+ol.ord li.good{background:rgba(82,183,136,.2)}ol.ord li.bad{background:rgba(232,93,117,.15)}
+ol.ord li.good::before{background:var(--ok)}ol.ord li.bad::before{background:var(--ko)}
+.pat{font-family:'Fredoka One',cursive;letter-spacing:5px;font-size:1.4rem;color:var(--c3);margin:4px 0;text-align:center}
+.hint{font-weight:800;color:#7a6020;min-height:1.4em;text-align:center}
+input[type=text].good{border-color:var(--ok);background:rgba(82,183,136,.16);color:#2d7a55}
+input[type=text].bad{border-color:var(--ko);background:rgba(232,93,117,.1);color:#b03a50}
+.lsn{display:flex;justify-content:center;gap:12px;margin:10px 0}
+.lsn .spk{width:76px;height:76px;font-size:2rem}
+/* ---------- hoja de feedback ---------- */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:40;animation:up .38s cubic-bezier(.2,1.25,.4,1);box-shadow:0 -10px 30px rgba(0,0,0,.12);max-height:62vh;overflow:auto}
+.sheet.ok{background:#E3F8EB;border-top:6px solid var(--ok)}.sheet.ko{background:#FDE8EC;border-top:6px solid var(--ko)}
+@keyframes up{0%{transform:translateY(100%)}100%{transform:translateY(0)}}
+.sh-in{max-width:920px;margin:0 auto;padding:14px 18px calc(16px + env(safe-area-inset-bottom))}
+.sh-head{display:flex;align-items:center;gap:12px}
+.sh-emo{width:64px;height:64px;flex:none;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:2.4rem;box-shadow:0 4px 0 rgba(0,0,0,.08);animation:stamp .5s cubic-bezier(.2,1.7,.4,1)}
+.sh-head h3{margin:0;font-family:'Fredoka One',cursive;font-weight:400;font-size:1.7rem}
+.sheet.ok h3{color:#1E7A4E}.sheet.ko h3{color:#B4233F}
+.sh-head p{margin:0;font-weight:800;font-size:.9rem}
+.sheet.ok .sh-head p{color:#2d7a55}.sheet.ko .sh-head p{color:#b03a50}
+.sh-ans{margin:10px 0 0;font-weight:800;font-size:1rem;color:var(--ink);background:rgba(255,255,255,.75);border-radius:12px;padding:8px 12px}
+.sh-ex{margin:8px 0 12px;font-weight:700;color:#555;font-size:.95rem;line-height:1.5;background:#fff;border-radius:14px;padding:10px 12px}
+.sheet .btn{width:100%;font-size:1.15rem;padding:15px}
+.sheet.ok .btn{background:var(--ok);box-shadow:0 5px 0 #3a9a6c}.sheet.ko .btn{background:var(--ko);box-shadow:0 5px 0 #c4455c}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+#fx span{position:absolute;top:58%;font-size:26px;animation:boom 1.3s cubic-bezier(.1,.7,.3,1) forwards}
+@keyframes boom{0%{transform:translate(0,0) scale(.3);opacity:1}75%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1.1);opacity:0}}
+/* ---------- resultados y datos ---------- */
+.medal{width:110px;height:110px;border-radius:50%;margin:6px auto;display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative;box-shadow:inset 0 -8px 0 rgba(0,0,0,.18),inset 0 8px 0 rgba(255,255,255,.35),0 6px 0 rgba(0,0,0,.1)}
+.medal.sm{width:52px;height:52px;font-size:1.5rem;margin:0;flex:none;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),inset 0 4px 0 rgba(255,255,255,.35)}
+.m-stone{background:radial-gradient(circle at 35% 30%,#C9C3BA,#8E867B)}
+.m-bronze{background:radial-gradient(circle at 35% 30%,#F0B37E,#A8652D)}
+.m-iron{background:radial-gradient(circle at 35% 30%,#D5DEE6,#5B6770)}
+.m-none{background:#EEE;color:#bbb}
+.mname{font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--c3)}
+.restrail{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.restrail span{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:.85rem;animation:popin .4s both}
+.restrail .ok{background:var(--ok)}.restrail .ko{background:var(--ko)}
+.trow{display:flex;align-items:center;gap:12px;margin:12px 0}
+.trow .info{flex:1}
+.trow b{font-family:'Fredoka One',cursive;font-weight:400}
+.trow .b{height:14px;background:#EEE;border-radius:50px;overflow:hidden;margin-top:4px}.trow .b div{height:100%;background:linear-gradient(90deg,var(--c2),var(--ok))}
+.trow small{font-weight:700;color:#999}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.badge{background:#FAFAFA;border-radius:16px;padding:12px;text-align:center;border:3px solid #EEE}
+.badge .e{font-size:2rem}.badge b{display:block;font-family:'Fredoka One',cursive;font-weight:400;font-size:1.3rem;color:var(--c3)}
+.badge small{font-weight:800;color:#999;font-size:.78rem}
+.badge.done{border-color:var(--ok);background:rgba(82,183,136,.08)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.map .mk{outline:none}.map .mk:focus-visible circle{stroke:var(--c3);stroke-width:5}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">⬅️ Mis actividades</a>
+<header>
+  <div class="em">🦴🔥</div>
+  <h1>Prehistory</h1>
+  <p>Del Paleolítico a las Edades de los Metales</p>
+  <div class="chips"><span>🏆 Récord: <b id="cBest">—</b></span><span>🔥 Racha: <b id="cStr">—</b></span><span>✅ Aciertos: <b id="cAcc">—</b></span></div>
+  <div class="hdr-tools"><button class="vbtn" id="vopen">🗣️ Voz en inglés</button></div>
+</header>
+<div class="card" id="vpanel" hidden>
+  <h3>🗣️ Voz en inglés</h3>
+  <div id="vstat" class="vstat"></div>
+  <select id="vsel" aria-label="Voz"></select>
+  <div class="fl" style="margin-top:10px">
+    <button class="btn alt" id="vtest">▶️ Probar</button>
+    <button class="chip" data-rate="0.75" id="vslow">🐢 Lenta</button>
+    <button class="chip" data-rate="0.95" id="vnorm">🚶 Normal</button>
+    <button class="chip" id="vclose">✕ Cerrar</button>
+  </div>
+  <p class="cap" style="text-align:left;margin-top:10px">Las voces con ⭐ suenan más naturales. Si todas suenan con acento español, el dispositivo no tiene voz inglesa instalada: búscala en los ajustes de «texto a voz» o «contenido leído» del móvil o tablet y descarga una voz en inglés (Reino Unido).</p>
+</div>
+<nav class="tabs"><button class="on" data-t="learn">📚 Aprender</button><button data-t="chal">🎯 Reto</button><button data-t="stats">📊 Mis datos</button></nav>
+
+<section id="learn">
+  <div class="fl" id="topics" style="margin-bottom:14px">
+    <button class="chip on" data-v="lTime">🕰️ Timeline</button><button class="chip" data-v="lPaleo">🦴 Paleolithic</button><button class="chip" data-v="lNeo">🌾 Neolithic</button><button class="chip" data-v="lMetal">⚔️ Metal Ages</button><button class="chip" data-v="lSites">🗺️ Spain &amp; sites</button><button class="chip" data-v="lCards">🃏 Vocabulary</button>
+  </div>
+
+<!-- ============ TIMELINE ============ -->
+<div id="lTime" class="topic">
+  <div class="card">
+    <h3>⏳ La máquina del tiempo</h3>
+    <p class="sub">Arrastra la barra (o usa las flechas) para viajar por la Prehistoria.</p>
+    <div class="tm-screen paleo" id="tmS"></div>
+    <input type="range" id="tmR" min="0" max="8" step="1" value="0" aria-label="Máquina del tiempo">
+    <div class="tm-bar"><div class="s1" style="flex:43.75">Paleolithic</div><div class="s2" style="flex:25">Neolithic</div><div class="s3" style="flex:31.25">Bronze &amp; Iron</div></div>
+    <div class="tm-nav"><button class="btn ghost" id="tmP">◀️ Antes</button><span id="tmN">1/9</span><button class="btn alt" id="tmX">Después ▶️</button></div>
+  </div>
+  <div class="card">
+    <h3>📒 Como en tu cuaderno</h3>
+    <div class="nb">
+      <div class="h" style="grid-column:span 2;background:#8E867B">🪨 STONE AGE</div><div class="h" style="grid-column:span 3;background:#A8652D">🔩 METAL AGES</div>
+      <div style="background:rgba(46,139,139,.15);color:var(--c2)">Paleolithic</div><div style="background:rgba(82,183,136,.18);color:#2d7a55">Neolithic</div><div style="background:rgba(196,106,46,.15);color:#a0521d">Copper Age</div><div style="background:rgba(168,116,58,.15);color:#8a5a20">Bronze Age</div><div style="background:rgba(91,103,112,.15);color:#4a555d">Iron Age</div>
+      <div><span class="e">🧍</span>first humans</div><div><span class="e">🌾</span>agriculture &amp; livestock</div><div><span class="e">🟠</span>use of metal</div><div><span class="e">🟤</span>use of bronze</div><div><span class="e">⚫</span>use of iron</div>
+    </div>
+    <div class="nb" style="margin-top:4px;color:#999"><div>2 500 000<br>years ago</div><div>10 000<br>years ago</div><div style="grid-column:span 3">7 000 → 5 000 years ago</div></div>
+  </div>
+  <div class="card">
+    <h3>📏 ¿Y si la dibujamos a escala?</h3>
+    <p class="sub">Con su tamaño real, ¡el Paleolítico se lo come todo!</p>
+    <div class="tl scale"><div class="s1" style="flex:2490000">Paleolithic: 2 490 000 years</div><div class="s2" style="flex:3000"></div><div class="s3" style="flex:2000"></div></div>
+    <p class="cap" style="margin-top:8px">Si la línea midiera 1 km, el Neolítico y las Edades de los Metales juntos ocuparían solo los 2 últimos metros.</p>
+    <p class="ex" style="text-align:center"><button class="spk" data-say="The Paleolithic is the longest period in Prehistory.">🔊</button> The Paleolithic is the <b>longest</b> period.</p>
+  </div>
+  <div class="card">
+    <h3>❓ Look at the timeline and answer <span class="pg">📖 p. 73</span></h3>
+    <details><summary>a. What are the different periods of Prehistory?</summary><p>The Paleolithic Period, the Neolithic Period and the Bronze and Iron Ages.</p></details>
+    <details><summary>b. When did Prehistory begin and end?</summary><p>It began about <b>2 500 000 years ago</b> and ended about <b>5 000 years ago</b>.</p></details>
+    <details><summary>c. Which part of Prehistory was the longest?</summary><p>The <b>Paleolithic</b> Period.</p></details>
+    <details><summary>d. What tools and objects existed in Prehistory?</summary><p>Stone tools, spears, needles, knives, ceramic pots, the wheel, and metal tools, weapons and jewellery.</p></details>
+  </div>
+  <div class="tipbox">💡 <b>Truco:</b> <b>PALEO</b> = antiguo (old) · <b>NEO</b> = nuevo (new) · <b>LITHIC</b> = piedra (stone). <i>Paleolithic</i> es la Edad de Piedra «antigua» y <i>Neolithic</i> la «nueva». Orden: Paleo → Neo → Metals.</div>
+</div>
+
+<!-- ============ PALEOLITHIC ============ -->
+<div id="lPaleo" class="topic" hidden>
+  <div class="card rule keyc" style="--c:var(--c2)">
+    <h3>🦴 The Paleolithic Period <span class="pg">📖 p. 74</span></h3>
+    <p><button class="spk sm" data-say="The Paleolithic Period is the first part of the Stone Age and the longest period in Prehistory. It started about two million five hundred thousand years ago and finished about ten thousand years ago.">🔊</button> The <b>first part of the Stone Age</b> and the <b>longest period</b> in Prehistory. From about <b>2 500 000</b> to <b>10 000 years ago</b>.</p>
+  </div>
+  <div class="card"><h3>🔎 Explora la escena</h3><p class="sub">Toca los círculos que brillan para descubrir cómo vivían.</p><div data-scene="paleo"></div></div>
+  <div class="card"><h3>🧠 Mapa mental</h3><div data-mm="paleo"></div></div>
+  <div class="card">
+    <h3>🧍 Four types of humans <span class="pg">📖 p. 75</span></h3>
+    <div class="hum" id="hum"></div>
+    <div class="arrowcap"><span>⬅️ the oldest</span><span>the most recent ➡️</span></div>
+    <div class="detbox" id="humDet">👆 Toca un tipo de humano</div>
+  </div>
+  <div class="card"><h3>🧰 Which tool is missing? <span class="pg">📖 p. 75</span></h3><div id="miniP"></div></div>
+  <div class="tipbox">💡 <b>Truco:</b> en el Paleolítico todo se <b>busca</b>: cazan, pescan y recogen. No cultivan nada. Por eso son <b>nómadas</b>: cuando se acaba la comida, se van a otro sitio.</div>
+</div>
+
+<!-- ============ NEOLITHIC ============ -->
+<div id="lNeo" class="topic" hidden>
+  <div class="card rule keyc" style="--c:var(--ok)">
+    <h3>🌾 The Neolithic Period <span class="pg">📖 p. 76</span></h3>
+    <p><button class="spk sm" data-say="The Neolithic Period is the second part of the Stone Age. It came after the Paleolithic Period. It started about ten thousand years ago.">🔊</button> The <b>second part of the Stone Age</b>. It came after the Paleolithic and started about <b>10 000 years ago</b>.</p>
+  </div>
+  <div class="card"><h3>🔎 Explora la escena</h3><p class="sub">Toca los círculos que brillan para descubrir el poblado.</p><div data-scene="neo"></div></div>
+  <div class="card"><h3>🧠 Mapa mental</h3><div data-mm="neo"></div></div>
+  <div class="card">
+    <h3>🔄 Antes y después</h3>
+    <p class="sub">Cambia de periodo y mira qué cambió.</p>
+    <div class="sw" id="sw"><button class="on" data-v="paleo">🦴 Paleolithic</button><button data-v="neo">🌾 Neolithic</button></div>
+    <div class="pvn" id="pvn"></div>
+  </div>
+  <div class="card">
+    <h3>⚖️ Paleolithic or Neolithic? <span class="pg">📖 p. 77</span></h3>
+    <p class="sub">Toca cada palabra para colocarla en el diagrama de Venn.</p>
+    <div class="venn"><div class="cir a"></div><div class="cir b"></div>
+      <div class="zone za"><b>Paleolithic</b><div id="vA" class="fl center" style="gap:5px"></div></div>
+      <div class="zone zb"><b>Both</b><div id="vB" class="fl center" style="gap:5px"></div></div>
+      <div class="zone zc"><b>Neolithic</b><div id="vC" class="fl center" style="gap:5px"></div></div>
+    </div>
+    <div class="fl center" id="vw"></div>
+    <p class="cap" id="vtxt" style="margin-top:10px;font-size:.95rem;color:#666"></p>
+  </div>
+  <div class="tipbox">💡 <b>Truco:</b> <b>sedentary</b> suena a «sentado»: se quedan <b>siempre en el mismo sitio</b> porque tienen que cuidar sus campos y sus animales. Lo contrario: <b>nomads</b>.</div>
+</div>
+
+<!-- ============ METAL AGES ============ -->
+<div id="lMetal" class="topic" hidden>
+  <div class="card rule keyc" style="--c:var(--terra)">
+    <h3>⚔️ The Bronze and Iron Ages <span class="pg">📖 p. 80</span></h3>
+    <p><button class="spk sm" data-say="About seven thousand years ago people learned how to make tools with metal. People first used copper, then bronze, then iron. This period lasted around two thousand years. It is the last period of Prehistory.">🔊</button> About <b>7 000 years ago</b> people learned to make tools with <b>metal</b>. It lasted around <b>2 000 years</b>: the <b>last period</b> of Prehistory.</p>
+  </div>
+  <div class="card">
+    <h3>🔥 Copper → Bronze → Iron</h3>
+    <p class="sub">Toca cada metal. ¿Cuál es el más fuerte?</p>
+    <div class="forge" id="forge"></div>
+    <div class="detbox" id="mDet">👆 Toca un metal</div>
+  </div>
+  <div class="card"><h3>🔎 Explora la escena</h3><p class="sub">Toca los círculos que brillan para descubrir la ciudad.</p><div data-scene="metal"></div></div>
+  <div class="card"><h3>🧠 Mapa mental</h3><div data-mm="metal"></div></div>
+  <div class="card"><h3>👷 What jobs are these people doing? <span class="pg">📖 p. 80</span></h3><div id="miniJ"></div></div>
+  <div class="card">
+    <h3>🛞 Why was the wheel important? <span class="pg">📖 p. 80</span></h3>
+    <p>It made it easier to <b>transport</b> food and products and to <b>trade</b>. Today we use wheels everywhere:</p>
+    <p class="emo" style="font-size:2.2rem;letter-spacing:6px">🚗🚲🚌🚂🛒🦽✈️</p>
+  </div>
+  <div class="tipbox">💡 <b>Truco:</b> los metales van del más blando al más fuerte: <b>🟠 Copper</b> → <b>🟤 Bronze</b> → <b>⚫ Iron</b>. En español: cobre, bronce, hierro (<b>C-B-H</b>).</div>
+</div>
+
+<!-- ============ SPAIN & SITES ============ -->
+<div id="lSites" class="topic" hidden>
+  <div class="card">
+    <h3>🗺️ Prehistoric Spain <span class="pg">📖 p. 81-82</span></h3>
+    <div class="sw" id="msw"><button class="on" data-v="sites" style="background:var(--c3)">📍 Sites</button><button data-v="people">🛡️ Celts &amp; Iberians</button></div>
+    <div class="map" id="lmap"></div>
+    <div class="legend" id="lleg"></div>
+    <div class="sinfo" id="minfo"><span class="e">👆</span><p>Toca un punto del mapa.</p></div>
+  </div>
+  <div class="card">
+    <h3>🪨 Megaliths and dolmens</h3>
+    <p class="sub">The Celts and the Iberians made sculptures and large stone monuments called <b>megaliths</b> or <b>dolmens</b>. A dolmen is where Prehistoric people buried people when they died.</p>
+    <div class="sites" id="sites"></div>
+  </div>
+  <div class="card rule" style="--c:var(--c1)">
+    <h3>👧 María Sanz de Sautuola <span class="pg">📖 p. 82</span></h3>
+    <div class="story"><div class="e">👧🕯️<br>🦬</div><p style="margin:0">In <b>1879</b>, María was <b>eight years old</b>. She was with her father in the <b>Altamira cave</b> in <b>Cantabria</b>. She looked up… and found Prehistoric paintings of bison! She was the <b>first modern person</b> to find a Prehistoric cave painting. <button class="spk sm" data-say="In eighteen seventy-nine, María Sanz de Sautuola was eight years old. She was with her father in the Altamira cave in Cantabria. She was the first modern person to find a Prehistoric cave painting.">🔊</button></p></div>
+  </div>
+  <div class="card">
+    <h3>🇬🇧 WebQuest: Stonehenge <span class="pg">📖 p. 84</span></h3>
+    <p class="sub">Stonehenge is a very famous megalith in the United Kingdom. True or false?</p>
+    <details><summary>a. Stonehenge was finished about 5 000 years ago.</summary><p>❌ <b>False.</b> People <b>started</b> building it about 5 000 years ago, but they finished it much later.</p></details>
+    <details><summary>b. People probably used Stonehenge for religious ceremonies.</summary><p>✅ <b>True.</b></p></details>
+    <details><summary>c. Stonehenge is the only megalith in the United Kingdom.</summary><p>❌ <b>False.</b> There are many other megaliths in the UK.</p></details>
+  </div>
+  <div class="tipbox">💡 <b>Truco:</b> <b>Celts</b> → norte y oeste (Galicia, Asturias, la Meseta…). <b>Iberians</b> → sur y este, junto al Mediterráneo (Andalucía, Valencia, Cataluña…).</div>
+</div>
+
+<!-- ============ VOCABULARY ============ -->
+<div id="lCards" class="topic" hidden>
+  <div class="card">
+    <h3>🃏 Vocabulary cards</h3>
+    <p class="sub">Toca la tarjeta para darle la vuelta. Marca las que ya sabes.</p>
+    <div class="fl center" id="fcF"></div>
+    <div class="fc" id="fc"><div class="fc-in"><div class="fc-f" id="fcFront"></div><div class="fc-b" id="fcBack"></div></div></div>
+    <div class="fc-nav"><button id="fcPrev" aria-label="Anterior">⬅️</button><span id="fcN">1/1</span><button id="fcNext" aria-label="Siguiente">➡️</button></div>
+    <div class="fl center" style="margin-top:12px"><button class="btn alt" id="fcK">✅ Me la sé</button><button class="btn ghost" id="fcR">🔁 Repasar</button><button class="btn ghost" id="fcS">🔀 Mezclar</button></div>
+    <p class="cap" id="fcKnown" style="margin-top:10px"></p>
+  </div>
+</div>
+  <button class="btn" id="toChal">🎯 ¡A practicar!</button>
+</section>
+
+<section id="chal" hidden>
+  <div id="setup">
+    <div class="card">
+      <p class="lbl">📖 Tema</p><div class="fl" id="tps"></div>
+      <p class="lbl" style="margin-top:16px">🎮 Tipo de reto</p><div class="mtiles" id="modes"></div>
+      <p id="mnote" class="tipbox" hidden style="margin-bottom:0"></p>
+      <p class="lbl" style="margin-top:16px">📝 Número de preguntas</p>
+      <div class="step"><button id="mn" aria-label="menos">−</button><span id="nq">10</span><button id="mp" aria-label="más">+</button></div>
+      <p style="margin:8px 0 0;font-weight:700">+3 ✅ correcta · +0 ❌ incorrecta</p>
+    </div>
+    <button class="btn" id="go">¡Vamos! 🚀</button>
+  </div>
+  <div id="game" hidden>
+    <div class="top"><span id="prog">1/10</span><span id="pts">⭐ 0 pts</span><span class="tright"><span id="strk" hidden></span><button class="chip" id="snd" aria-label="Sonido">🔔</button><button class="chip" id="quit">✕</button></span></div>
+    <div class="trail" id="trail"></div>
+    <div class="card" id="qa"></div>
+  </div>
+  <div id="res" class="card res" hidden></div>
+</section>
+
+<section id="stats" hidden>
+  <div class="card"><h3>🏅 Mis medallas</h3><p class="sub">🪨 Piedra · 🥉 Bronce · ⚔️ Hierro (¡la más fuerte!). Se consiguen con 5 preguntas o más de cada tema.</p><div id="pbs"></div></div>
+  <div class="card"><h3>🧭 Mis descubrimientos</h3><div class="badges" id="bdg"></div></div>
+  <p style="font-weight:700;text-align:center" id="stTot"></p>
+  <button class="btn ghost" id="reset">🗑️ Borrar estadísticas</button>
+</section>
+</div>
+<div class="sheet" id="sheet" hidden><div class="sh-in"><div class="sh-head"><div class="sh-emo" id="shE"></div><div><h3 id="shT"></h3><p id="shS"></p></div></div><div id="shB"></div><button class="btn" id="nx">Continuar</button></div></div>
+<div id="fx" aria-hidden="true"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),pick=a=>a[Math.floor(Math.random()*a.length)],shuf=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const noacc=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const nz=s=>noacc(s.toLowerCase()).replace(/[.,!¡?¿'’"]/g,'').replace(/-/g,' ').replace(/\s+/g,' ').trim();
+const bold=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const plain=s=>s.replace(/\*\*/g,'').replace(/<[^>]+>/g,'');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= VOZ ================= */
+const VKEY='prehistory4_voice';let VS={name:'',rate:.9};try{Object.assign(VS,JSON.parse(localStorage.getItem(VKEY)||'{}'))}catch(e){}
+const HAS_TTS='speechSynthesis' in window;let EN=[],vReady=false;
+function vScore(v){let s=0;const n=v.name,l=v.lang.replace('_','-');
+ if(/^en-GB/i.test(l))s+=30;else if(/^en-(US|IE|AU|CA|NZ)/i.test(l))s+=22;else s+=10;
+ if(/natural|neural|premium|enhanced|online/i.test(n))s+=45;
+ if(/google/i.test(n))s+=35;
+ if(/Sonia|Libby|Maisie|Ryan|Thomas|Daniel|Serena|Kate|Arthur|Martha|Stephanie|Jamie|Oliver|Samantha|Karen|Moira|Tessa|Aria|Jenny|Guy/i.test(n))s+=15;
+ if(/compact|eloquence|novelty|whisper|bad news|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|wobble|zarvox|albert|bahh|fred|junior|ralph|kathy/i.test(n))s-=60;
+ return s;}
+function loadV(){if(!HAS_TTS)return;try{const all=speechSynthesis.getVoices();if(all.length)vReady=true;EN=all.filter(v=>/^en([-_]|$)/i.test(v.lang)).sort((a,b)=>vScore(b)-vScore(a));}catch(e){}voiceUI();}
+const curVoice=()=>EN.find(v=>v.name==VS.name)||EN[0]||null;
+function say(t,mult){if(!HAS_TTS||!t)return;const go=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=curVoice();if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-GB';u.rate=VS.rate*(mult||1);speechSynthesis.speak(u);}catch(e){}};
+ if(!vReady){loadV();if(!vReady){setTimeout(()=>{loadV();go();},450);return;}}go();}
+if(HAS_TTS){speechSynthesis.onvoiceschanged=loadV;loadV();setTimeout(loadV,800);}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-say]');if(t){e.stopPropagation();say(t.dataset.say,+(t.dataset.r||1));}},true);
+const spk=(t,slow,cls)=>`<button class="spk${cls?' '+cls:''}" data-say="${esc(plain(t))}"${slow?' data-r="0.6"':''} aria-label="Escuchar">${slow?'🐢':'🔊'}</button>`;
+function voiceUI(){const st=$('#vstat'),sel=$('#vsel');if(!st)return;
+ if(!HAS_TTS){st.className='vstat bad';st.textContent='⚠️ Este navegador no puede leer en voz alta. Prueba con Chrome, Edge o Safari.';sel.hidden=true;return;}
+ if(!vReady){st.className='vstat';st.textContent='⏳ Buscando voces…';return;}
+ if(!EN.length){st.className='vstat bad';st.textContent='⚠️ No hay ninguna voz en inglés instalada: leerá con acento español. Mira la nota de abajo.';sel.hidden=true;}
+ else{const v=curVoice();st.className='vstat good';st.textContent=`✅ Voz elegida: ${v.name}`;sel.hidden=false;
+  sel.innerHTML=EN.map((x,i)=>`<option value="${esc(x.name)}"${x.name==v.name?' selected':''}>${i<3&&vScore(x)>=60?'⭐ ':''}${esc(x.name)} (${x.lang})</option>`).join('');}
+ $('#vslow').classList.toggle('on',VS.rate<.85);$('#vnorm').classList.toggle('on',VS.rate>=.85);
+ const lt=$('#modes .mtile[data-v=listen]');if(lt)lt.disabled=!HAS_TTS;}
+const vsave=()=>{try{localStorage.setItem(VKEY,JSON.stringify(VS))}catch(e){}};
+$('#vopen').onclick=()=>{$('#vpanel').hidden=!$('#vpanel').hidden;loadV();};
+$('#vclose').onclick=()=>$('#vpanel').hidden=true;
+$('#vsel').onchange=e=>{VS.name=e.target.value;vsave();voiceUI();say('Hello! Welcome to Prehistory.');};
+$('#vtest').onclick=()=>say('Hello! The Paleolithic is the first part of the Stone Age. People were nomads and lived in caves.');
+['#vslow','#vnorm'].forEach(s=>$(s).onclick=()=>{VS.rate=+$(s).dataset.rate;vsave();voiceUI();say('This is my reading speed.');});
+
+/* ================= SONIDO Y EFECTOS ================= */
+let AC,SND=localStorage.getItem('prehistory4_snd')!=='0';
+function tone(seq){if(!SND)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume();const t0=AC.currentTime+.01;
+ seq.forEach(([f,d,st,ty])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ty||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,t0+st);g.gain.linearRampToValueAtTime(.2,t0+st+.02);g.gain.exponentialRampToValueAtTime(.001,t0+st+d);o.connect(g);g.connect(AC.destination);o.start(t0+st);o.stop(t0+st+d+.05);});}catch(e){}}
+const sfxOk=()=>tone([[660,.14,0,'triangle'],[990,.3,.11,'triangle']]),sfxKo=()=>tone([[196,.25,0,'square'],[147,.35,.16,'square']]),sfxWin=()=>tone([[523,.15,0],[659,.15,.13],[784,.15,.26],[1047,.45,.39]]),sfxTap=()=>tone([[880,.06,0,'sine']]);
+function confetti(n=24,set){if(RM)return;const L=$('#fx');for(let i=0;i<n;i++){const s=document.createElement('span');s.textContent=pick(set||['⭐','✨','🦴','🔥','🎉','🌟']);s.style.left=(42+Math.random()*16)+'%';s.style.setProperty('--dx',(Math.random()*2-1)*42+'vw');s.style.setProperty('--dy',(-25-Math.random()*45)+'vh');s.style.setProperty('--r',(Math.random()*720-360)+'deg');s.style.animationDelay=(Math.random()*.15)+'s';L.appendChild(s);setTimeout(()=>s.remove(),1600);}}
+
+/* ================= DATOS ================= */
+const CATS={time:'🕰️ Timeline',paleo:'🦴 Paleolithic',neo:'🌾 Neolithic',metal:'⚔️ Bronze & Iron Ages',sites:'🗺️ Spain & sites'};
+const PN={paleo:'Paleolithic',neo:'Neolithic',metal:'Bronze and Iron Ages'},PE={paleo:'🦴🔥',neo:'🌾🛖',metal:'⚔️🛞'},PCOL={paleo:'var(--c2)',neo:'var(--ok)',metal:'var(--terra)',time:'var(--c3)',sites:'var(--c1)'};
+
+const TM=[
+ ['paleo','2 500 000 years ago','🧍🪨','Prehistory begins. The first humans make tools from stone.','Empieza la Prehistoria. Los primeros humanos hacen herramientas de piedra.'],
+ ['paleo','Paleolithic','🔥🪨','People learn to make fire by hitting stones together.','Aprenden a hacer fuego golpeando piedras.'],
+ ['paleo','Paleolithic','🏹🦬🫐','Nomads hunt, fish and collect berries, nuts and fruit. They live in caves, tents or huts.','Los nómadas cazan, pescan y recogen. Viven en cuevas, tiendas o chozas.'],
+ ['paleo','Paleolithic','🎨🦬','Homo sapiens, our species, paints animals on cave walls, like in Altamira.','El Homo sapiens pinta animales en las cuevas, como en Altamira.'],
+ ['neo','10 000 years ago','🌾🐐','The Neolithic begins! People grow cereals and keep animals on farms.','¡Empieza el Neolítico! Cultivan cereales y tienen granjas.'],
+ ['neo','Neolithic','🛖🏺🧶','People are sedentary. They live in villages, make ceramic pots and weave cloth.','Son sedentarios: viven en poblados, hacen cerámica y tejen.'],
+ ['metal','7 000 years ago','🟠🔥⚒️','The Metal Ages begin. People melt copper, then bronze, then iron.','Empiezan las Edades de los Metales: cobre, bronce y hierro.'],
+ ['metal','Bronze and Iron Ages','🛞🧱🛡️','People invent the wheel, build walls and have special jobs.','Inventan la rueda, construyen murallas y tienen oficios.'],
+ ['metal','5 000 years ago','🏁','Prehistory ends.','Termina la Prehistoria.']
+];
+
+// Escenas: hotspots [x, y, emoji|null, tamaño, frase EN, frase ES]
+const G2=`font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif"`;
+const deco=(x,y,e,s,o)=>`<text class="deco" x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central"${o?` opacity="${o}"`:''}>${e}</text>`;
+const hut=(cx,b,w,h)=>`<rect x="${cx-w/2}" y="${b-h*.5}" width="${w}" height="${h*.5}" fill="#C9A26B" stroke="#8B5A2B" stroke-width="2"/><path d="M${cx-w/2-7} ${b-h*.48} Q${cx} ${b-h-10} ${cx+w/2+7} ${b-h*.48}Z" fill="#F2C14E" stroke="#C99A2E" stroke-width="2"/><path d="M${cx-7} ${b} L${cx-7} ${b-h*.3} Q${cx} ${b-h*.38} ${cx+7} ${b-h*.3} L${cx+7} ${b}Z" fill="#5A3A1E"/>`;
+const house=(cx,b,w,h)=>`<rect x="${cx-w/2}" y="${b-h*.55}" width="${w}" height="${h*.55}" fill="#E2D3B8" stroke="#9C8A6E" stroke-width="2"/><path d="M${cx-w/2-6} ${b-h*.53} L${cx} ${b-h} L${cx+w/2+6} ${b-h*.53}Z" fill="#E8B547" stroke="#B88A2A" stroke-width="2"/><rect x="${cx-6}" y="${b-h*.3}" width="12" height="${h*.3}" fill="#6B4423"/>`;
+const SCENES={
+ paleo:{bg:`<defs><linearGradient id="gP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE6FF"/><stop offset="1" stop-color="#FFF1D0"/></linearGradient></defs>
+<rect width="400" height="250" fill="url(#gP)"/><circle cx="48" cy="36" r="19" fill="#FFD166"/>${deco(150,28,'☁️',24,.9)}${deco(300,22,'☁️',20,.9)}
+<path d="M0 100 L60 62 L110 92 L170 55 L240 95 L300 70 L400 100 L400 130 L0 130Z" fill="#C9C3E6"/>
+<path d="M0 105 Q200 85 400 108 L400 250 L0 250Z" fill="#E9D3A6"/>
+<path d="M0 165 Q60 160 115 185 Q140 215 120 250 L0 250Z" fill="#7CC6E8"/><path d="M8 178 Q50 172 92 190" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/>
+<path d="M285 250 Q268 150 300 95 Q340 55 400 60 L400 250Z" fill="#9C8A78"/><path d="M300 120 Q330 90 370 92" stroke="#7d6c5c" stroke-width="3" fill="none"/>
+<path d="M310 250 Q305 172 345 150 Q385 140 392 200 L395 250Z" fill="#3E3128"/>
+<path d="M200 160 L228 112 L256 160Z" fill="#A0683A" stroke="#6B4423" stroke-width="2"/><path d="M220 103 L236 121 M236 103 L220 121" stroke="#6B4423" stroke-width="2"/><path d="M222 160 L228 141 L234 160Z" fill="#5A3A1E"/>
+<path d="M248 203 L248 242 M284 203 L284 242" stroke="#6B4423" stroke-width="3"/><path d="M250 207 Q266 199 282 207 Q287 222 280 235 Q266 241 252 235 Q245 222 250 207Z" fill="#B07A4A" stroke="#7d5232" stroke-width="1.5"/>
+${deco(70,112,'🦬',30)}<path d="M126 106 L98 96" stroke="#6B4423" stroke-width="3"/><path d="M98 96 L104 93 L102 100Z" fill="#888"/>
+${deco(30,138,'🌳',36)}${deco(160,224,'🪨',12)}${deco(200,224,'🪨',12)}${deco(88,182,'🧍',24)}${deco(240,180,'🌿',16)}${deco(120,150,'🌿',14)}`,
+  hs:[[338,222,null,30,'Some Paleolithic people lived in **caves**.','Algunos vivían en cuevas.'],
+   [355,178,'🦌',18,'They painted animals on cave walls: **cave art**.','Pintaban animales en las paredes de las cuevas: arte rupestre.'],
+   [228,140,null,24,'Some made **tents** or **huts** from sticks and animal skins.','Otros hacían tiendas o chozas con palos y pieles.'],
+   [180,203,'🔥',30,'They made **fire** by hitting stones together.','Hacían fuego golpeando piedras.'],
+   [138,112,'🏃',28,'They **hunted** animals with spears.','Cazaban animales con lanzas.'],
+   [45,215,'🐟',22,'They **fished** with harpoons.','Pescaban con arpones.'],
+   [44,150,'🫐',18,'They **collected** berries, nuts and fruit.','Recogían bayas, frutos secos y fruta.'],
+   [222,234,'🦴',20,'They made **tools** from stone and animal bones.','Hacían herramientas de piedra y de hueso.'],
+   [266,221,null,22,'They used **animal skins** to make clothes.','Usaban pieles de animales para hacer ropa.'],
+   [168,160,'👨‍👩‍👧',28,'They lived in **small family groups** near water.','Vivían en pequeños grupos familiares cerca del agua.'],
+   [100,136,'👣',18,'They were **nomads**: they moved from place to place to find food.','Eran nómadas: iban de un sitio a otro buscando comida.']]},
+ neo:{bg:`<defs><linearGradient id="gN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFF0FF"/><stop offset="1" stop-color="#F4FFE0"/></linearGradient></defs>
+<rect width="400" height="250" fill="url(#gN)"/><circle cx="360" cy="34" r="18" fill="#FFD166"/>${deco(250,26,'☁️',22,.9)}${deco(40,22,'☁️',18,.9)}
+<path d="M0 105 Q80 58 170 100 Q260 52 400 96 L400 140 L0 140Z" fill="#9FD18B"/>
+<path d="M0 112 Q200 96 400 114 L400 250 L0 250Z" fill="#C8E6A0"/>
+<path d="M214 114 L398 114 L398 162 L204 162Z" fill="#EAD47E"/><path d="M210 128 L398 128 M207 145 L398 145" stroke="#D2B85A" stroke-width="2"/>
+${hut(60,142,54,62)}${hut(138,128,46,54)}
+<path d="M95 70 Q100 60 96 50 Q92 42 98 34" stroke="#bbb" stroke-width="3" fill="none" opacity=".7"/>
+<rect x="18" y="176" width="134" height="62" rx="6" fill="none" stroke="#8B5A2B" stroke-width="3"/><path d="M18 196 L152 196 M18 218 L152 218" stroke="#8B5A2B" stroke-width="2"/>
+<path d="M270 170 L270 240 M312 170 L312 240 M266 172 L316 172" stroke="#6B4423" stroke-width="4"/><rect x="274" y="178" width="34" height="34" fill="#F7E3A1" stroke="#C9A24E"/><path d="M280 178 L280 212 M287 178 L287 212 M294 178 L294 212 M301 178 L301 212" stroke="#D9B65F"/>
+${[232,262,322,352,382].map(x=>deco(x,124,'🌾',18)).join('')}${[247,277,307,337,367].map(x=>deco(x,149,'🌾',18)).join('')}${deco(388,149,'🌽',16)}
+${deco(105,222,'🐖',22)}${deco(128,192,'🐑',20)}${deco(372,224,'🌾',12)}`,
+  hs:[[60,114,null,24,'They lived in **huts** in **small villages**.','Vivían en chozas, en pequeños poblados.'],
+   [138,104,null,22,'They were **sedentary**: they always lived in the same place.','Eran sedentarios: vivían siempre en el mismo sitio.'],
+   [292,136,'🌾',22,'They used **agriculture**: they grew **cereals**, like corn and wheat.','Usaban la agricultura: cultivaban cereales como el maíz y el trigo.'],
+   [196,140,'👩‍🌾',26,'They cut the cereals with a **sickle**.','Cortaban los cereales con una hoz.'],
+   [55,206,'🐐',24,'Some animals lived on **farms** and people kept them for food.','Algunos animales vivían en granjas y los criaban para comer.'],
+   [190,208,'🏺',26,'They cooked and kept food in **ceramic pots**.','Cocinaban y guardaban la comida en vasijas de cerámica.'],
+   [222,232,'🐚',16,'They decorated their pots with **shells**.','Decoraban sus vasijas con conchas.'],
+   [291,224,'🧶',18,'They started **weaving** to make **cloth**.','Empezaron a tejer para hacer tela.'],
+   [238,190,'🪓',20,'They made new tools from **polished stones** and animal bones.','Hacían herramientas nuevas de piedra pulida y hueso.'],
+   [350,206,'🫓',22,'They ground cereals with a **hand mill** to make flour.','Molían el cereal con un molino de mano para hacer harina.']]},
+ metal:{bg:`<defs><linearGradient id="gM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6ECFF"/><stop offset="1" stop-color="#FFF2DC"/></linearGradient></defs>
+<rect width="400" height="250" fill="url(#gM)"/>${deco(120,22,'☁️',20,.9)}${deco(330,26,'☁️',22,.9)}
+<path d="M0 118 Q200 108 400 120 L400 250 L0 250Z" fill="#E3C998"/>
+<rect x="0" y="84" width="400" height="36" fill="#B9A58B" stroke="#8C7A62" stroke-width="2"/>${[0,25,50,75,100,125,150,175,200,225,250,275,300,325,350,375].map(x=>`<rect x="${x+4}" y="76" width="14" height="10" fill="#B9A58B" stroke="#8C7A62" stroke-width="2"/>`).join('')}
+<path d="M0 96 L400 96 M0 108 L400 108" stroke="#9E8C72" stroke-width="1.5"/>
+<path d="M22 120 L22 98 Q40 82 58 98 L58 120Z" fill="#5A3A1E"/>
+${house(140,150,42,56)}${house(195,145,46,60)}${house(250,152,40,52)}
+<path d="M312 168 Q340 112 370 168Z" fill="#8D6E63" stroke="#5D4037" stroke-width="2"/><ellipse cx="341" cy="160" rx="10" ry="7" fill="#FF8C42"/>
+<path d="M0 205 L115 205 L115 250 L0 250Z" fill="#B8A25E"/><path d="M0 218 L115 218 M0 232 L115 232 M0 245 L115 245" stroke="#9C8648" stroke-width="2"/>
+<rect x="172" y="190" width="64" height="18" rx="3" fill="#8B5A2B" stroke="#5D3A1A" stroke-width="2"/>${deco(190,184,'🏺',12)}${deco(210,184,'🌾',12)}
+<path d="M300 250 Q330 214 400 210 L400 250Z" fill="#7CC6E8"/>
+<rect x="244" y="206" width="56" height="8" fill="#E85D75"/><path d="M248 214 L248 242 M296 214 L296 242" stroke="#6B4423" stroke-width="3"/>
+${deco(148,203,'🐂',30)}${deco(62,148,'⚔️',16)}${deco(341,150,'🔥',14)}${deco(92,234,'🐖',18)}${deco(256,238,'🧺',14)}${deco(288,238,'🏺',14)}${deco(314,196,'🟠',11)}${deco(346,196,'⚫',11)}`,
+  hs:[[95,100,null,22,'People built **walls** around their village to protect it.','Construían murallas alrededor del poblado para protegerlo.'],
+   [195,118,null,24,'Villages became **bigger**, like small towns.','Los poblados se hicieron más grandes, como pequeñas ciudades.'],
+   [40,150,'🛡️',26,'**Soldiers** defended cities.','Los soldados defendían las ciudades.'],
+   [100,170,'👑',20,'The **chief** was the leader of the village.','El jefe dirigía el poblado.'],
+   [382,170,'⚒️',22,'**Metalworkers** melted metal to make tools, jewellery and weapons.','Los metalúrgicos fundían metal para hacer herramientas, joyas y armas.'],
+   [330,196,'🟤',13,'People first used **copper**, then **bronze**, then **iron**.','Primero usaron el cobre, luego el bronce y después el hierro.'],
+   [288,172,'💍',16,'They made **jewellery** from metal.','Hacían joyas de metal.'],
+   [192,216,'🛞',22,'They invented the **wheel**: it was easier to transport products and to **trade**.','Inventaron la rueda: era más fácil transportar y comerciar.'],
+   [48,222,'👨‍🌾',26,'**Farmers** produced food and cared for animals.','Los agricultores producían comida y cuidaban animales.'],
+   [272,226,'🤝',20,'**Traders** sold and exchanged products with people in other places.','Los comerciantes vendían e intercambiaban productos con otros lugares.'],
+   [366,232,'⛵',24,'They used boats with **sails** to travel and trade.','Usaban barcos de vela para viajar y comerciar.']]}
+};
+
+const MM={
+ paleo:['🦴 PALEOLITHIC','var(--c2)',[['🏕️ LIFE','var(--c2)',[['🚶','nomads','nómadas'],['🕳️','caves','cuevas'],['🛖','tents and huts','tiendas y chozas'],['👨‍👩‍👧','small family groups','pequeños grupos familiares'],['💧','near water','cerca del agua']]],
+  ['🍖 FOOD','var(--c1)',[['🦬','hunt','cazar'],['🐟','fish','pescar'],['🫐','collect berries, nuts and fruit','recoger bayas, frutos secos y fruta']]],
+  ['🛠️ TOOLS','var(--terra)',[['🪨','stone and bones','piedra y huesos'],['🗡️','spear','lanza'],['🔱','harpoon','arpón'],['🪡','needle','aguja'],['🔪','knife','cuchillo'],['🏹','arrowhead','punta de flecha'],['🪓','axe','hacha'],['🔥','fire','fuego'],['🦌','animal skins','pieles de animales']]],
+  ['🧍 HUMANS','var(--c3)',[['1️⃣','Homo habilis','el más antiguo'],['2️⃣','Homo erectus','caminaba erguido'],['3️⃣','Homo neanderthalensis','neandertal'],['4️⃣','Homo sapiens','¡nuestra especie!']]]]],
+ neo:['🌾 NEOLITHIC','var(--ok)',[['🛖 LIFE','var(--ok)',[['🏡','sedentary','sedentarios'],['🛖','huts','chozas'],['🏘️','small villages','pequeños poblados']]],
+  ['🌾 FOOD','var(--c1)',[['🌱','agriculture','agricultura'],['🌽','cereals: corn and wheat','cereales: maíz y trigo'],['🐐','farms','granjas'],['🐑','animals for food','animales para comer']]],
+  ['🛠️ TOOLS','var(--terra)',[['✨','polished stones','piedra pulida'],['🦴','animal bones','huesos'],['🌙','sickle','hoz'],['⛏️','hoe','azada'],['🫓','hand mill','molino de mano']]],
+  ['🏺 NEW THINGS','var(--c3)',[['🏺','ceramic pots','vasijas de cerámica'],['🐚','decorated with shells','decoradas con conchas'],['🧶','weaving','tejer'],['👕','cloth from wool','tela de lana']]]]],
+ metal:['⚔️ METAL AGES','var(--terra)',[['🏘️ LIFE','var(--ok)',[['🏘️','bigger villages and towns','poblados más grandes y ciudades'],['🧱','walls for protection','murallas para protegerse'],['🤝','trade','comercio']]],
+  ['🔩 METALS','var(--terra)',[['🟠','copper','cobre'],['🟤','bronze','bronce'],['⚫','iron','hierro'],['🔥','melt metal','fundir metal'],['⚔️','weapons','armas'],['💍','jewellery','joyas']]],
+  ['💡 INVENTIONS','var(--c3)',[['🛞','wheel','rueda'],['🐂','plough','arado'],['⛵','sail','vela']]],
+  ['👷 JOBS','var(--c2)',[['👨‍🌾','farmers','agricultores'],['🛡️','soldiers','soldados'],['⚒️','metalworkers','metalúrgicos'],['🤝','traders','comerciantes'],['👑','chief','jefe']]],
+  ['🛡️ PEOPLE','var(--c1)',[['⬆️','Celts: north and west','celtas: norte y oeste'],['⬇️','Iberians: south and east','íberos: sur y este'],['🪨','megaliths and dolmens','megalitos y dólmenes']]]]]
+};
+
+const HUM=[['Homo habilis','🪨',1.7,'The oldest of the four. Its name means “handy man”: it made simple stone tools.'],['Homo erectus','🔥',2.05,'It walked upright (“erect”) and learned to use fire.'],['Homo neanderthalensis','🧊',2.35,'Neanderthals lived in Europe, also in the Iberian Peninsula. They were strong and lived in very cold places.'],['Homo sapiens','🎨',2.6,'Our species! The most recent type of human. Homo sapiens painted caves like Altamira.']];
+const METALS=[['copper','cobre','#C46A2E',1,'The first metal people used. It is quite soft.'],['bronze','bronce','#B08A3E',2,'A mix of copper and tin. It is harder than copper.'],['iron','hierro','#5B6770',3,'The last metal. It is a strong metal: the strongest of the three!']];
+const PVN=[['🍖','Food','🦬 hunting, fishing and collecting','🌾 agriculture and farms'],['🏠','Home','🕳️ caves, tents and huts','🛖 huts in small villages'],['🚶','Way of life','🚶 nomads','🏡 sedentary'],['🛠️','Tools','🪨 stone and animal bones','✨ polished stones, ceramic pots'],['👕','Clothes','🦌 animal skins','🧶 cloth (weaving)']];
+const VENN=[['caves','A','Paleolithic people lived in caves. Neolithic people lived in huts in villages.'],['meat','B','Both! Paleolithic people hunted animals and Neolithic people kept animals on farms.'],['farms','C','Farms are Neolithic: people kept animals for food.'],['ceramic pots','C','Neolithic people cooked and kept food in ceramic pots.'],['nomads','A','Paleolithic people were nomads. Neolithic people were sedentary.'],['hunters','A','Paleolithic people were hunters. Neolithic people produced their own food.'],['huts','B','Both! Some Paleolithic people made huts, and Neolithic people lived in huts.'],['stone tools','B','Both! Neolithic people made new tools from polished stones.']];
+const MEGA=[['🪨','The Menga Dolmen','Antequera, Andalucía','Made at the start of the Bronze and Iron Ages. It is so big you can walk inside!'],['🐂','The Bulls of Guisando','El Tiemblo, Ávila (Castilla y León)','Big stone sculptures of animals.'],['🗿','The Sorginetxe Dolmen','Álava, País Vasco','A dolmen: very big stones with a flat stone on top.'],['🇬🇧','Stonehenge','United Kingdom','A very famous megalith. People probably used it for religious ceremonies.']];
+
+// Mapa: [id, nombre, lon, lat, periodo(st|mt), icono, lugar, texto, enLibro]
+const MSITES=[
+ ['alt','Altamira cave',-4.12,43.38,'st','🎨','Cantabria','Paleolithic cave paintings of bison. Found by María Sanz de Sautuola in 1879.',1],
+ ['men','Menga Dolmen',-4.55,37.02,'mt','🪨','Antequera, Andalucía','A huge dolmen made at the start of the Bronze and Iron Ages.',1],
+ ['gui','Bulls of Guisando',-4.46,40.36,'mt','🐂','El Tiemblo, Ávila','Big stone sculptures of animals.',1],
+ ['sor','Sorginetxe Dolmen',-2.33,42.86,'mt','🪨','Álava, País Vasco','A dolmen made of very big stones.',1],
+ ['ata','Atapuerca',-3.52,42.35,'st','🦴','Burgos','Bones of some of the oldest humans in Europe.',0],
+ ['tit','Tito Bustillo cave',-5.07,43.46,'st','🎨','Asturias','Paleolithic cave paintings of horses and deer.',0],
+ ['ner','Nerja cave',-3.84,36.76,'st','🎨','Málaga','A big cave with very old paintings.',0],
+ ['val','Valltorta caves',-0.07,40.43,'st','🏹','Castellón','Paintings of people hunting with bows and arrows.',0],
+ ['ull','Ullastret',3.07,42.0,'mt','🏘️','Girona','A town of the Iberians with walls.',0],
+ ['bar','Castro de Baroña',-9.03,42.69,'mt','🛖','A Coruña, Galicia','A village of the Celts with round stone houses.',0]
+];
+
+// Vocabulario: [en, es, definición, cat, emoji, alternativas, flag]
+const VOC=[
+ ['Prehistory','Prehistoria','the time from 2 500 000 to 5 000 years ago','time','🕰️'],
+ ['Stone Age','Edad de Piedra','the Paleolithic and the Neolithic together','time','🪨'],
+ ['timeline','línea del tiempo','a line that shows events in order, from the oldest to the most recent','time','📏'],
+ ['period','periodo','a part of history with a beginning and an end','time','⏳',[],'nt'],
+ ['nomad','nómada','a person who doesn\'t always live in the same place; they\'re always moving','paleo','🚶'],
+ ['hunt','cazar','to chase and catch animals for food','paleo','🦬',['hunting']],
+ ['cave','cueva','a big hole in a rock or a mountain where some Paleolithic people lived','paleo','🕳️'],
+ ['tent','tienda','a shelter made from sticks and animal skins','paleo','🏕️',[],'nt'],
+ ['hut','choza','a small, simple house','paleo','🛖'],
+ ['fire','fuego','Paleolithic people made it by hitting stones together','paleo','🔥'],
+ ['tool','herramienta','an object that helps you do a job','paleo','🛠️'],
+ ['spear','lanza','a long stick with a sharp point to hunt animals','paleo','🗡️'],
+ ['needle','aguja','a thin, sharp tool to sew clothes','paleo','🪡'],
+ ['harpoon','arpón','a tool with a sharp point to catch fish','paleo','🔱'],
+ ['knife','cuchillo','a tool to cut meat','paleo','🔪'],
+ ['axe','hacha','a tool to cut wood','paleo','🪓',['ax']],
+ ['arrowhead','punta de flecha','the sharp point of an arrow','paleo','🏹'],
+ ['bone','hueso','Paleolithic people made tools from stone and animal ___','paleo','🦴',['bones'],'nt'],
+ ['animal skins','pieles de animales','what Paleolithic people used to make clothes','paleo','🦌',['animal skin','skins']],
+ ['berries','bayas','small fruits that Paleolithic people collected','paleo','🫐',[],'nt'],
+ ['cave art','arte rupestre','Paleolithic paintings of animals, like the bison in Altamira','paleo','🎨',['cave painting','cave paintings']],
+ ['tribe','tribu','a group of families who live together and share jobs','paleo','👨‍👩‍👧'],
+ ['sedentary','sedentario','a person who always lives in the same place','neo','🏡'],
+ ['agriculture','agricultura','growing plants to produce your own food','neo','🌱',['farming']],
+ ['farm','granja','a place where people keep animals and grow food','neo','🐖'],
+ ['cereals','cereales','plants like corn and wheat','neo','🌽',['cereal']],
+ ['wheat','trigo','a cereal used to make bread','neo','🌾'],
+ ['village','poblado','a small group of houses in the countryside','neo','🏘️'],
+ ['polished','pulido','made smooth by rubbing; Neolithic tools were made from ___ stones','neo','✨'],
+ ['ceramic pot','vasija de cerámica','a container made from clay to cook and keep food','neo','🏺',['pot','ceramic pots','pots']],
+ ['clay','arcilla','a soft earth used to make pottery','neo','🟫'],
+ ['weaving','tejer','a way to make cloth','neo','🧶',['weave']],
+ ['cloth','tela','material made by weaving, used to make clothes','neo','👕'],
+ ['wool','lana','the hair of sheep, used to make cloth','neo','🐑'],
+ ['sickle','hoz','a curved tool to cut cereals','neo','🌙'],
+ ['hoe','azada','a tool to dig the ground','neo','⛏️'],
+ ['shell','concha','Neolithic people decorated their pots with these','neo','🐚',['shells']],
+ ['metal','metal','copper, bronze and iron are all types of ___','metal','🔩'],
+ ['copper','cobre','the first metal that people used','metal','🟠'],
+ ['bronze','bronce','a metal made by mixing copper and tin','metal','🟤'],
+ ['iron','hierro','a strong metal; the last one people learned to use','metal','⚫'],
+ ['melt','fundir','to make metal liquid with heat','metal','🔥',['melted']],
+ ['wheel','rueda','an invention that made transport and trade easier','metal','🛞'],
+ ['walls','murallas','people built them around their village to protect it','metal','🧱',['wall']],
+ ['trade','comerciar','to buy, sell or exchange products with other people','metal','🤝'],
+ ['jewellery','joyas','rings, necklaces and bracelets','metal','💍',['jewelry']],
+ ['weapon','arma','a thing used to fight, like a sword','metal','⚔️',['weapons']],
+ ['farmer','agricultor','a person who produces food and cares for animals','metal','👨‍🌾'],
+ ['soldier','soldado','a person who defends cities','metal','🛡️'],
+ ['metalworker','metalúrgico','a person who makes things from copper, bronze and iron','metal','⚒️',['metal worker']],
+ ['trader','comerciante','a person who sells and exchanges products','metal','🛒'],
+ ['plough','arado','a tool pulled by animals to dig the fields','metal','🐂',['plow']],
+ ['sail','vela','a big cloth on a boat that catches the wind','metal','⛵'],
+ ['Celts','celtas','people from the Bronze and Iron Ages who lived in the north and west of the Iberian Peninsula','sites','🛡️',['celt']],
+ ['Iberians','íberos','people from the Bronze and Iron Ages who lived in the south and east of the peninsula','sites','🏺',['iberian']],
+ ['megalith','megalito','a large monument made of very big stones','sites','🗿',['megaliths']],
+ ['dolmen','dolmen','made of very big stones; where Prehistoric humans buried people when they died','sites','🪨',['dolmens']],
+ ['sculpture','escultura','a figure made of stone, like the Bulls of Guisando','sites','🐂',['sculptures']],
+ ['site','yacimiento','a place where we find things from the past','sites','📍']
+];
+
+// Test: [cat, emoji, pregunta, correcta, [distractores], explicación, página]
+const QZ=[
+ ['time','🪨','What is the first part of the Stone Age?','The Paleolithic',['The Neolithic','The Bronze Age','The Iron Age'],'The Paleolithic is the first part of the Stone Age. Then comes the Neolithic.','74'],
+ ['time','📏','Which period of Prehistory was the longest?','The Paleolithic',['The Neolithic','The Bronze and Iron Ages','They were all the same'],'The Paleolithic lasted about 2 490 000 years! It is the longest period.','74'],
+ ['time','🏁','When did Prehistory begin?','About 2 500 000 years ago',['About 10 000 years ago','About 7 000 years ago','About 5 000 years ago'],'Prehistory began with the Paleolithic, about 2 500 000 years ago.','72'],
+ ['time','🌾','When did the Neolithic start?','About 10 000 years ago',['About 2 500 000 years ago','About 7 000 years ago','About 5 000 years ago'],'The Neolithic started about 10 000 years ago, when the Paleolithic finished.','76'],
+ ['time','🔩','When did the Bronze and Iron Ages start?','About 7 000 years ago',['About 10 000 years ago','About 2 500 000 years ago','About 500 years ago'],'About 7 000 years ago people learned how to make tools with metal.','80'],
+ ['time','⚔️','Which is the last period of Prehistory?','The Bronze and Iron Ages',['The Paleolithic','The Neolithic','The Stone Age'],'The Bronze and Iron Ages are the last period of Prehistory.','80'],
+ ['time','🪨','What are the two parts of the Stone Age?','Paleolithic and Neolithic',['Bronze and Iron','Copper and Bronze','Neolithic and Iron'],'The Stone Age has two parts: first the Paleolithic, then the Neolithic.','72'],
+ ['time','⏳','How long did the Bronze and Iron Ages last?','About 2 000 years',['About 200 years','About 20 000 years','About 2 500 000 years'],'From 7 000 to 5 000 years ago: around 2 000 years.','80'],
+ ['time','🏁','When did Prehistory end?','About 5 000 years ago',['About 10 000 years ago','About 7 000 years ago','About 2 500 000 years ago'],'Prehistory ended at the end of the Bronze and Iron Ages, about 5 000 years ago.','73'],
+ ['time','➡️','Which period came after the Paleolithic?','The Neolithic',['The Bronze Age','The Iron Age','Nothing'],'Paleolithic → Neolithic → Bronze and Iron Ages.','76'],
+ ['paleo','🍖','How did Paleolithic people get their food?','They hunted and collected berries, nuts and fruit',['They grew cereals','They kept animals on farms','They bought it from traders'],'Paleolithic people hunted, fished and collected food. They didn\'t grow anything.','74'],
+ ['paleo','🏠','Where did Paleolithic people live?','In caves, tents or huts',['In towns with walls','In stone houses in cities','In villages with farms'],'Some lived in caves. Some made tents or huts from sticks and animal skins.','74'],
+ ['paleo','🛠️','What did Paleolithic people make tools from?','Stone and animal bones',['Iron','Bronze','Copper'],'Paleolithic people made tools from stone and animal bones. Metal came much later.','74'],
+ ['paleo','🔥','How did Paleolithic people make fire?','By hitting stones together',['With matches','With metal tools','By melting copper'],'They made fire by hitting stones together.','74'],
+ ['paleo','👕','What did Paleolithic people use to make clothes?','Animal skins',['Woven cloth','Cotton','Metal'],'They used animal skins to make clothes. Weaving started in the Neolithic.','74'],
+ ['paleo','🧍','What is our species?','Homo sapiens',['Homo habilis','Homo erectus','Homo neanderthalensis'],'Homo sapiens is the most recent type of human: our species.','75'],
+ ['paleo','🔢','How many different types of humans were there in the Paleolithic?','Four',['Two','One','Ten'],'There were four: Homo habilis, Homo erectus, Homo neanderthalensis and Homo sapiens.','75'],
+ ['paleo','👴','Which is the oldest of the four types of humans?','Homo habilis',['Homo sapiens','Homo erectus','Homo neanderthalensis'],'The order is: habilis → erectus → neanderthalensis → sapiens.','75'],
+ ['paleo','👨‍👩‍👧','Who did Paleolithic people live with?','In small family groups',['In big cities','Alone','In armies'],'They lived in small family groups (tribes) near water.','74'],
+ ['paleo','🎨','What did Paleolithic people paint on cave walls?','Animals',['Maps','Letters','Houses'],'They painted animals, like the bison in Altamira.','72'],
+ ['neo','🌾','How did Neolithic people get their food?','They used agriculture to produce their own food',['They only hunted','They only collected fruit','They traded metal for food'],'Neolithic people grew cereals and kept animals on farms.','76'],
+ ['neo','🛖','Where did Neolithic people live?','In huts in small villages',['In caves','In tents that they moved','In big cities with walls'],'They lived in huts in small villages.','76'],
+ ['neo','🏡','What does “sedentary” mean?','Always living in the same place',['Always moving','Living in caves','Hunting animals'],'Sedentary people always live in the same place. The opposite is nomads.','76'],
+ ['neo','🌽','Which cereals did Neolithic people grow?','Corn and wheat',['Potatoes and tomatoes','Apples and pears','Coffee and cocoa'],'They grew cereals, like corn and wheat.','76'],
+ ['neo','✨','What did Neolithic people make new tools from?','Polished stones and animal bones',['Iron','Bronze','Glass'],'They made new tools from polished stones and animal bones.','76'],
+ ['neo','🏺','What did Neolithic people use ceramic pots for?','To cook and keep food',['To make fire','To hunt','To catch fish'],'They cooked and kept food in ceramic pots.','76'],
+ ['neo','🐚','What did Neolithic people decorate their pots with?','Shells',['Gold','Iron','Bones'],'WOW! Neolithic people decorated their pots with shells.','77'],
+ ['neo','🧶','What did Neolithic people start doing to make cloth?','Weaving',['Painting caves','Melting metal','Hunting'],'They started weaving to make cloth.','76'],
+ ['neo','🐐','Why did Neolithic people keep animals on farms?','For food',['To ride them to school','Only as pets','To protect the walls'],'Some animals lived on farms and people kept them for food.','76'],
+ ['neo','↔️','Which word is the opposite of “nomad”?','Sedentary',['Hunter','Tribe','Cave'],'Nomads always move; sedentary people stay in the same place.','76'],
+ ['metal','🟠','Which metal did people use first?','Copper',['Bronze','Iron','Gold'],'People first used copper, then bronze, then iron.','80'],
+ ['metal','⚫','Which metal did people use last?','Iron',['Copper','Bronze','Silver'],'Copper → bronze → iron. Iron was the last.','80'],
+ ['metal','🧱','Why did people build walls around their villages?','To protect them',['To paint on them','To keep the rain out','To make fire'],'Villages became bigger and people built walls to protect them.','80'],
+ ['metal','🛞','Which invention made transport and trade easier?','The wheel',['The needle','The ceramic pot','The harpoon'],'With the wheel it was easier to transport food and products and to trade.','80'],
+ ['metal','🔥','What did people make by melting metal?','Tools, jewellery and weapons',['Clothes','Bread','Cave paintings'],'People melted metal to make tools, jewellery and weapons.','80'],
+ ['metal','🏘️','How did villages change in the Bronze and Iron Ages?','They became bigger',['They became smaller','People went back to caves','They disappeared'],'Villages became bigger and some became small towns.','80'],
+ ['metal','👷','What was new about jobs in the Bronze and Iron Ages?','People had special jobs',['Nobody worked','Everybody was a hunter','Children did all the jobs'],'People had special jobs: farmers, soldiers, metalworkers, traders…','80'],
+ ['sites','⬆️','Who lived in the north and west of the Iberian Peninsula?','The Celts',['The Iberians','The Romans','The Vikings'],'The Celts lived in the north and the west.','81'],
+ ['sites','⬇️','Who lived in the south and east of the Iberian Peninsula?','The Iberians',['The Celts','The Romans','The Vikings'],'The Iberians lived in the south and the east.','81'],
+ ['sites','🗿','What is a megalith?','A large stone monument',['A metal tool','A small hut','A cave painting'],'Megaliths or dolmens are large stone monuments.','81'],
+ ['sites','🪨','Where is the Menga Dolmen?','Antequera, Andalucía',['El Tiemblo, Ávila','Álava, País Vasco','Cantabria'],'The Menga Dolmen is in Antequera, Andalucía.','81'],
+ ['sites','🐂','Where are the Bulls of Guisando?','El Tiemblo, Ávila',['Antequera, Andalucía','Álava, País Vasco','Cantabria'],'The Bulls of Guisando are in El Tiemblo, Ávila (Castilla y León).','81'],
+ ['sites','🗿','Where is the Sorginetxe Dolmen?','Álava, País Vasco',['Antequera, Andalucía','El Tiemblo, Ávila','Cantabria'],'The Sorginetxe Dolmen is in Álava, País Vasco.','81'],
+ ['sites','👧','Who found the first Prehistoric cave painting in 1879?','María Sanz de Sautuola',['Cristóbal Colón','Pablo Picasso','Marie Curie'],'María Sanz de Sautuola found the paintings in the Altamira cave.','82'],
+ ['sites','🎂','How old was María Sanz de Sautuola when she found the cave paintings?','Eight',['Eighteen','Eighty','Three'],'She was eight years old and she was with her father.','82'],
+ ['sites','🦬','In which region is the Altamira cave?','Cantabria',['Andalucía','Galicia','Madrid'],'The Altamira cave is in Cantabria.','82'],
+ ['sites','🇬🇧','Where is Stonehenge?','In the United Kingdom',['In Spain','In France','In Italy'],'Stonehenge is a very famous megalith in the United Kingdom.','84'],
+ ['sites','⚰️','What were dolmens used for?','To bury people when they died',['To keep cereals','To trade products','To cook food'],'A dolmen is made of very big stones; Prehistoric humans buried people there.','84'],
+ ['sites','⏳','When was the Menga Dolmen made?','At the start of the Bronze and Iron Ages',['In the Paleolithic','Last year','When María found Altamira'],'The Menga Dolmen was made at the start of the Bronze and Iron Ages.','81'],
+ ['sites','🛡️','Who made megaliths and sculptures on the Iberian Peninsula?','The Celts and the Iberians',['Homo habilis','The Neanderthals','Paleolithic nomads'],'The Celts and the Iberians made sculptures and megaliths.','81']
+];
+
+// Verdadero/falso: [cat, emoji, frase, verdadera?, explicación]
+const TF=[
+ ['time','🏁','Prehistory began about 2 500 000 years ago.',1,'Yes! It began with the Paleolithic.'],
+ ['time','📏','The Neolithic was the longest period of Prehistory.',0,'The longest period was the Paleolithic.'],
+ ['time','🪨','The Paleolithic is the first part of the Stone Age.',1,'First the Paleolithic, then the Neolithic.'],
+ ['time','🔁','The Neolithic came before the Paleolithic.',0,'The Neolithic came after the Paleolithic.'],
+ ['time','⚔️','The Bronze and Iron Ages are the last period of Prehistory.',1,'They are the last period.'],
+ ['time','⏳','The Bronze and Iron Ages lasted around 2 000 years.',1,'From 7 000 to 5 000 years ago.'],
+ ['time','🌾','The Neolithic started about 7 000 years ago.',0,'The Neolithic started about 10 000 years ago. 7 000 years ago the Bronze and Iron Ages started.'],
+ ['time','🏁','Prehistory ended about 5 000 years ago.',1,'At the end of the Bronze and Iron Ages.'],
+ ['paleo','🚶','Paleolithic people were nomads.',1,'They didn\'t always live in the same place.'],
+ ['paleo','🌾','Paleolithic people grew cereals like wheat.',0,'They hunted and collected food. Agriculture started in the Neolithic.'],
+ ['paleo','🦴','Paleolithic people made tools from stone and animal bones.',1,'Stone and bones were their materials.'],
+ ['paleo','🔥','Paleolithic people made fire by hitting stones together.',1,'That is how they made fire.'],
+ ['paleo','🧶','Paleolithic people made clothes from woven cloth.',0,'They used animal skins. Weaving started in the Neolithic.'],
+ ['paleo','🕳️','Some Paleolithic people lived in caves.',1,'Others made tents or huts from sticks and animal skins.'],
+ ['paleo','4️⃣','There were four different types of humans in the Paleolithic.',1,'Habilis, erectus, neanderthalensis and sapiens.'],
+ ['paleo','🧍','Homo habilis is our species.',0,'Our species is Homo sapiens.'],
+ ['paleo','🏰','Paleolithic people lived in big towns with walls.',0,'They lived in small family groups. Towns with walls are from the Bronze and Iron Ages.'],
+ ['paleo','🎨','Paleolithic people painted animals on cave walls.',1,'Like the bison in Altamira.'],
+ ['paleo','🗡️','Paleolithic people hunted with metal spears.',0,'Their tools were made of stone and bone. Metal came much later.'],
+ ['paleo','💧','Paleolithic people lived in small family groups near water.',1,'Small family groups, near water.'],
+ ['neo','🏡','Neolithic people were sedentary.',1,'They always lived in the same place.'],
+ ['neo','🛖','Neolithic people lived in huts in small villages.',1,'Huts in small villages.'],
+ ['neo','🌱','Neolithic people used agriculture to produce their own food.',1,'They grew cereals like corn and wheat.'],
+ ['neo','🥛','Neolithic people made glass pots.',0,'They made ceramic pots.'],
+ ['neo','🧶','Neolithic people started weaving to make cloth.',1,'They started weaving to make cloth.'],
+ ['neo','🐚','Neolithic people decorated their pots with shells.',1,'WOW!'],
+ ['neo','🐐','Neolithic people kept animals on farms for food.',1,'Animals lived on farms.'],
+ ['neo','⚫','Neolithic people made their tools from iron.',0,'They made tools from polished stones and animal bones.'],
+ ['neo','🚶','Neolithic people were nomads.',0,'They were sedentary.'],
+ ['neo','2️⃣','The Neolithic is the second part of the Stone Age.',1,'It came after the Paleolithic.'],
+ ['metal','🔩','People first used iron, then bronze, then copper.',0,'It\'s the other way round: copper, then bronze, then iron.'],
+ ['metal','🏘️','Villages became bigger in the Bronze and Iron Ages.',1,'And people built walls around them.'],
+ ['metal','🛞','People invented the wheel in the Bronze and Iron Ages.',1,'The wheel is from the Bronze and Iron Ages.'],
+ ['metal','🧱','People built walls around their villages to protect them.',1,'Walls protected the villages.'],
+ ['metal','🛡️','Soldiers produced food and cared for animals.',0,'That was the farmers. Soldiers defended cities.'],
+ ['metal','⚒️','Metalworkers made things from copper, bronze and iron.',1,'That was their job.'],
+ ['metal','🤝','The wheel made it more difficult to trade.',0,'The wheel made it easier to transport products and to trade.'],
+ ['metal','💍','People melted metal to make jewellery.',1,'And tools and weapons too.'],
+ ['sites','⬇️','The Celts lived in the south and east of the Iberian Peninsula.',0,'The Celts lived in the north and west. The Iberians lived in the south and east.'],
+ ['sites','🏺','The Iberians lived in the south and east of the Iberian Peninsula.',1,'South and east, by the Mediterranean.'],
+ ['sites','🗿','The Celts and the Iberians made large stone monuments called megaliths.',1,'Megaliths or dolmens.'],
+ ['sites','🪨','The Menga Dolmen is in Antequera, Andalucía.',1,'Antequera, Andalucía.'],
+ ['sites','🐂','The Bulls of Guisando are in Álava.',0,'They are in El Tiemblo, Ávila. The Sorginetxe Dolmen is in Álava.'],
+ ['sites','👧','María Sanz de Sautuola was eight when she found the Altamira paintings.',1,'In 1879, with her father.'],
+ ['sites','🦬','The Altamira cave is in Cantabria.',1,'Cantabria.'],
+ ['sites','🇬🇧','Stonehenge is in Spain.',0,'Stonehenge is in the United Kingdom.'],
+ ['sites','🏗️','Stonehenge was finished about 5 000 years ago.',0,'People started building it about 5 000 years ago, but they finished it much later.'],
+ ['sites','🙏','People probably used Stonehenge for religious ceremonies.',1,'Probably, yes.'],
+ ['sites','1️⃣','Stonehenge is the only megalith in the United Kingdom.',0,'There are many other megaliths in the UK.'],
+ ['sites','⚰️','Prehistoric humans buried people in dolmens.',1,'A dolmen is where they buried people when they died.']
+];
+
+// Clasifica: [emoji, palabra, periodo, explicación]
+const CL=[
+ ['🕳️','caves','paleo','Paleolithic people lived in caves.'],['🚶','nomads','paleo','Paleolithic people were nomads.'],['🏹','hunting and collecting','paleo','Paleolithic people hunted and collected berries, nuts and fruit.'],['🦌','clothes from animal skins','paleo','Paleolithic people used animal skins to make clothes.'],['🗡️','spears made of stone','paleo','Paleolithic people hunted with stone spears.'],['🔱','bone harpoons','paleo','Paleolithic people fished with harpoons made of bone.'],['🎨','cave paintings','paleo','Paleolithic people painted animals on cave walls.'],['🔥','making fire with stones','paleo','Paleolithic people made fire by hitting stones together.'],['🏕️','tents of sticks and skins','paleo','Some Paleolithic people made tents from sticks and animal skins.'],['🧍','Homo neanderthalensis','paleo','Neanderthals lived in the Paleolithic.'],['🫐','collecting berries and nuts','paleo','Paleolithic people collected their food.'],
+ ['🐖','farms','neo','Neolithic people kept animals on farms.'],['🏺','ceramic pots','neo','Neolithic people cooked and kept food in ceramic pots.'],['🌱','agriculture','neo','Neolithic people used agriculture to produce food.'],['🏡','sedentary people','neo','Neolithic people were sedentary.'],['🧶','weaving cloth','neo','Neolithic people started weaving to make cloth.'],['✨','polished stone tools','neo','Neolithic people made tools from polished stones.'],['🌽','growing corn and wheat','neo','Neolithic people grew cereals.'],['🛖','small villages of huts','neo','Neolithic people lived in huts in small villages.'],['🐚','pots decorated with shells','neo','Neolithic people decorated their pots with shells.'],['🌙','sickles to cut cereals','neo','Neolithic farmers used sickles.'],
+ ['🛞','the wheel','metal','The wheel was invented in the Bronze and Iron Ages.'],['🟠','copper tools','metal','Copper was the first metal people used.'],['🟤','bronze','metal','Bronze is from the Bronze and Iron Ages.'],['⚫','iron weapons','metal','Iron was the last metal people learned to use.'],['🧱','walls around villages','metal','People built walls to protect their villages.'],['🛡️','soldiers','metal','Soldiers defended cities in the Bronze and Iron Ages.'],['⚒️','metalworkers','metal','Metalworkers made things from metal.'],['🤝','trade with other places','metal','The wheel made trade easier.'],['💍','metal jewellery','metal','People melted metal to make jewellery.'],['🐂','the plough','metal','The plough is an invention of the Metal Ages.'],['⛵','the sail','metal','The sail is an invention of the Metal Ages.'],['🏘️','bigger villages and towns','metal','Villages became bigger in the Bronze and Iron Ages.'],['🏺','Celts and Iberians','metal','The Celts and Iberians lived during the Bronze and Iron Ages.']
+];
+
+// ¿Qué necesitas?: [cat, escena, pregunta, respuesta, explicación]
+const TILE={spear:'🗡️',needle:'🪡',knife:'🔪',stones:'🪨',harpoon:'🔱',axe:'🪓',sickle:'🌙',hoe:'⛏️','hand mill':'🫓','ceramic pot':'🏺',loom:'🧶',basket:'🧺',wheel:'🛞',plough:'🐂',sail:'⛵',walls:'🧱',jewellery:'💍',weapons:'⚔️',soldier:'🛡️',farmer:'👨‍🌾',metalworker:'⚒️',trader:'🤝',chief:'👑'};
+const GRP=[['spear','needle','knife','stones','harpoon','axe'],['sickle','hoe','hand mill','ceramic pot','loom','basket'],['wheel','plough','sail','walls','jewellery','weapons'],['soldier','farmer','metalworker','trader','chief']];
+const grpOf=w=>GRP.find(g=>g.includes(w));
+const NEED=[
+ ['paleo','🏃‍♂️💨🦬','Which tool do you need to hunt this animal?','spear','Paleolithic people used spears to hunt animals.'],
+ ['paleo','🦌🧵👕','Which tool do you need to sew clothes from animal skins?','needle','They used needles made of bone to sew clothes.'],
+ ['paleo','🍖','Which tool do you need to cut the meat?','knife','They used stone knives to cut meat and skins.'],
+ ['paleo','🪵❓🔥','What do you need to make fire?','stones','They made fire by hitting stones together.'],
+ ['paleo','🌊🐟','Which tool do you need to catch fish?','harpoon','A harpoon has a sharp point to catch fish.'],
+ ['neo','🌾🌾🌾','Which tool do you need to cut the cereals?','sickle','A sickle is a curved tool to cut cereals.'],
+ ['neo','🟫🌱','Which tool do you need to dig the ground?','hoe','A hoe is a tool to dig the ground.'],
+ ['neo','🌾➡️🍞','What do you need to make flour from cereals?','hand mill','They ground cereals with a hand mill.'],
+ ['neo','🥣🍲','What do you need to cook and keep food?','ceramic pot','They cooked and kept food in ceramic pots.'],
+ ['neo','🐑➡️👕','What do you need to make cloth from wool?','loom','They used a loom for weaving cloth.'],
+ ['metal','📦➡️🏘️','Which invention makes it easier to transport products?','wheel','The wheel made transport and trade easier.'],
+ ['metal','🟫🟫🌱','Which invention, pulled by animals, digs the fields?','plough','The plough was pulled by animals like oxen.'],
+ ['metal','🌊🚣💨','Which invention uses the wind to move a boat?','sail','A sail catches the wind.'],
+ ['metal','🏘️⚠️','What did people build to protect their village?','walls','People built walls around their villages.'],
+ ['metal','🏰⚔️','Who defended the cities?','soldier','Soldiers defended cities.'],
+ ['metal','🐄🌾','Who produced food and cared for animals?','farmer','Farmers produced food and cared for animals.'],
+ ['metal','🔥🟠🔨','Who made things from copper, bronze and iron?','metalworker','Metalworkers made things from copper, bronze and iron.'],
+ ['metal','🧺↔️🏺','Who sold and exchanged products?','trader','Traders sold and exchanged products.']
+];
+
+// Ordenar acontecimientos: etapas
+const EVS=[
+ [['The Paleolithic started','Prehistory began','The first humans made stone tools'],'about 2 500 000 years ago'],
+ [['Humans made art in caves','Nomads lived in caves and hunted','Humans made fire by hitting stones'],'Paleolithic'],
+ [['Humans grew their own food','People made ceramic pots','People started weaving cloth','People lived in small villages of huts'],'Neolithic, from 10 000 years ago'],
+ [['People started using metal','Humans invented the wheel','People built walls around their villages','Metalworkers made bronze tools'],'Bronze and Iron Ages, from 7 000 years ago'],
+ [['Prehistory ended'],'about 5 000 years ago']
+];
+
+/* ================= ESTADO GUARDADO ================= */
+const KEY='prehistory4_v2',S0=()=>({best:0,bs:0,tot:0,ok:0,k:{time:[0,0],paleo:[0,0],neo:[0,0],metal:[0,0],sites:[0,0]},scn:{paleo:[],neo:[],metal:[]},known:[],map:[]});let ST=S0();
+try{const old=JSON.parse(localStorage.getItem('prehistory4_v1')||'null');if(old&&!localStorage.getItem(KEY))Object.assign(ST,{best:old.best||0,bs:old.bs||0,tot:old.tot||0,ok:old.ok||0,k:Object.assign(S0().k,old.k||{})});}catch(e){}
+try{ST=Object.assign(ST,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+{const d=S0();for(const k in d)if(ST[k]==null)ST[k]=d[k];for(const k in d.k)ST.k[k]=ST.k[k]||[0,0];for(const k in d.scn)ST.scn[k]=ST.scn[k]||[];}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+function chips(){$('#cBest').textContent=ST.best||'—';$('#cStr').textContent=ST.bs||'—';$('#cAcc').textContent=ST.tot?Math.round(100*ST.ok/ST.tot)+'%':'—';}
+
+/* ================= NAVEGACIÓN ================= */
+$$('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+function tab(t){$$('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t==t));['learn','chal','stats'].forEach(x=>$('#'+x).hidden=x!=t);if(t=='stats')drawStats();if(t!='chal')closeSheet();window.scrollTo({top:0});}
+$('#toChal').onclick=()=>tab('chal');
+$$('#topics .chip').forEach(b=>b.onclick=()=>{$$('#topics .chip').forEach(x=>x.classList.toggle('on',x==b));$$('.topic').forEach(d=>d.hidden=d.id!=b.dataset.v);});
+
+/* ================= MAPA DE ESPAÑA ================= */
+const PRJ=(lon,lat)=>[+((lon+9.7)*28.2).toFixed(1),+((44.45-lat)*36.8).toFixed(1)];
+const pth=pts=>'M'+pts.map(p=>PRJ(p[0],p[1]).join(' ')).join(' L')+'Z';
+const PYR=[[-1.79,43.37],[-1.4,43.25],[-0.7,42.85],[0,42.7],[0.7,42.85],[1.45,42.6],[2,42.4],[2.6,42.35],[3.17,42.43]];
+const BORDER=[[-7.4,37.17],[-7.5,37.55],[-7.25,38.0],[-7.0,38.2],[-7.3,38.7],[-7.05,39.0],[-7.5,39.65],[-7.0,39.67],[-6.85,40.25],[-6.8,41.0],[-6.2,41.6],[-6.6,41.95],[-7.2,41.9],[-8.1,42.05],[-8.87,41.87]];
+const ES=[[-8.87,41.87],[-8.85,42.1],[-8.8,42.25],[-8.95,42.6],[-9.3,42.9],[-9.2,43.2],[-8.4,43.38],[-7.7,43.78],[-7.0,43.56],[-5.85,43.66],[-5.0,43.47],[-3.8,43.47],[-3.0,43.38],[-2.0,43.32],...PYR,[3.32,42.32],[3.2,41.95],[2.75,41.65],[2.2,41.38],[1.25,41.1],[0.85,40.72],[0.4,40.35],[0,40.0],[-0.33,39.45],[-0.2,39.0],[0.22,38.73],[-0.48,38.33],[-0.75,37.85],[-0.68,37.62],[-1.3,37.55],[-1.9,36.95],[-2.2,36.72],[-2.9,36.75],[-3.6,36.72],[-4.42,36.7],[-5.0,36.45],[-5.35,36.15],[-5.6,36.01],[-6.0,36.2],[-6.3,36.53],[-6.4,36.8],[-6.9,37.15],...BORDER];
+const PT=[...BORDER.slice().reverse(),[-8.65,41.15],[-8.9,40.2],[-9.35,39.4],[-9.5,38.75],[-8.9,38.5],[-8.8,37.9],[-9.0,37.02],[-8.6,37.1],[-7.9,37.0],[-7.4,37.17]];
+const FR=[...PYR,[3.4,43.3],[4.6,43.4],[4.6,44.6],[-1.4,44.6]];
+const ISL=[[[2.35,39.6],[2.7,39.95],[3.2,39.95],[3.45,39.7],[3.2,39.35],[2.75,39.5],[2.45,39.45]],[[3.8,40.0],[4.3,39.9],[4.25,39.8],[3.85,39.92]],[[1.2,38.95],[1.45,39.12],[1.62,39.0],[1.4,38.83]]];
+const DIV=[[1.3,43.0],[0.4,41.8],[-1.0,40.6],[-2.5,39.3],[-4.2,38.3],[-6.0,37.9],[-7.6,37.6]];
+const ZCE=[...DIV,[-10,37.6],[-10,44.6],[1.3,44.6]],ZIB=[...DIV,[-7.6,35.5],[5,35.5],[5,44.6],[1.3,44.6]];
+let mapN=0;
+function mapSVG(o){const id='m'+(++mapN);const land=pth(ES)+' '+pth(PT)+' '+ISL.map(pth).join(' ');
+ let z='';if(o.zones){z=`<g clip-path="url(#${id})"><path class="zce${o.zq?' zone-q':''}" data-z="ce" d="${pth(ZCE)}"/><path class="zib${o.zq?' zone-q':''}" data-z="ib" d="${pth(ZIB)}"/></g>`;
+  if(o.zlabels){const a=PRJ(-6.2,41.8),b=PRJ(-1.6,38.3);z+=`<text class="lbl2" x="${a[0]}" y="${a[1]}" text-anchor="middle">🛡️ CELTS</text><text class="lbl2" x="${b[0]}" y="${b[1]}" text-anchor="middle">🏺 IBERIANS</text>`;}}
+ const mk=(o.markers||[]).map(m=>{const [x,y]=PRJ(m.lon,m.lat);return `<g class="mk ${m.cls}" data-id="${m.id}" tabindex="0" role="button" aria-label="${esc(m.label||'')}"><circle cx="${x}" cy="${y}" r="${m.r||12}"/>${m.n?`<text class="n" x="${x}" y="${y+1}" text-anchor="middle" dominant-baseline="central">${m.n}</text>`:`<text x="${x}" y="${y+1}" font-size="12" text-anchor="middle" dominant-baseline="central">${m.ic}</text>`}</g>`;}).join('');
+ return `<svg viewBox="0 0 400 318" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa de la península ibérica"><defs><clipPath id="${id}"><path d="${pth(ES)} ${pth(PT)}"/></clipPath></defs>
+ <path class="fr" d="${pth(FR)}"/><path class="land" d="${pth(ES)}"/><path class="pt" d="${pth(PT)}"/>${ISL.map(i=>`<path class="land" d="${pth(i)}"/>`).join('')}${z}
+ <text x="${PRJ(-8.6,39.6)[0]}" y="${PRJ(-8.6,39.6)[1]}" font-size="9" fill="#999" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800">PORTUGAL</text>
+ <text x="${PRJ(1.5,43.85)[0]}" y="${PRJ(1.5,43.85)[1]}" font-size="9" fill="#999" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800">FRANCE</text>${mk}</svg>`;}
+let MV='sites';
+function drawLMap(){const m=$('#lmap');
+ if(MV=='sites'){m.innerHTML=mapSVG({markers:MSITES.map(s=>({id:s[0],lon:s[2],lat:s[3],cls:s[4]+(ST.map.includes(s[0])?'':''),ic:s[5],label:s[1]}))});
+  $('#lleg').innerHTML='<span><i style="background:#6C7A89"></i>Stone Age site</span><span><i style="background:#B5651D"></i>Bronze and Iron Age site</span><span>⭐ = extra, no viene en el libro</span>';
+  m.querySelectorAll('.mk').forEach(g=>{const f=()=>{const s=MSITES.find(x=>x[0]==g.dataset.id);m.querySelectorAll('.mk').forEach(x=>x.classList.toggle('sel',x==g));
+   const inf=$('#minfo');inf.classList.remove('pop');void inf.offsetWidth;inf.classList.add('pop');
+   inf.innerHTML=`<span class="e">${s[5]}</span><p><b>${esc(s[1])}</b> ${s[8]?'':'<span class="xtra">⭐ extra</span>'}<br>${esc(s[7])}<small>📍 ${esc(s[6])} · ${s[4]=='st'?'🪨 Stone Age':'⚔️ Bronze and Iron Ages'}</small></p>${spk(s[1]+'. '+s[7],0,'sm')}`;
+   say(s[1]);if(!ST.map.includes(s[0])){ST.map.push(s[0]);save();}};g.onclick=f;g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f();}};});
+  $('#minfo').innerHTML='<span class="e">👆</span><p>Toca un punto del mapa para saber qué hay allí.</p>';}
+ else{m.innerHTML=mapSVG({zones:1,zlabels:1});$('#lleg').innerHTML='<span><i style="background:rgba(46,139,139,.6)"></i>Celts: north and west</span><span><i style="background:rgba(212,119,75,.65)"></i>Iberians: south and east</span>';
+  m.querySelectorAll('[data-z]').forEach(p=>p.onclick=()=>{const ce=p.dataset.z=='ce';$('#minfo').innerHTML=`<span class="e">${ce?'🛡️':'🏺'}</span><p><b>${ce?'The Celts':'The Iberians'}</b> lived in the ${ce?'north and the west':'south and the east'} of the Iberian Peninsula.<small>${ce?'Los celtas vivían en el norte y el oeste.':'Los íberos vivían en el sur y el este.'}</small></p>`;say(ce?'The Celts lived in the north and the west.':'The Iberians lived in the south and the east.');});
+  $('#minfo').innerHTML='<span class="e">👆</span><p>Toca una zona de color.</p>';}}
+$$('#msw button').forEach(b=>b.onclick=()=>{MV=b.dataset.v;$$('#msw button').forEach(x=>{x.classList.toggle('on',x==b);x.style.background=x==b?(MV=='sites'?'var(--c3)':'var(--c1)'):'';});drawLMap();});
+drawLMap();
+$('#sites').innerHTML=MEGA.map(s=>`<button class="site" data-say="${esc(s[1]+', '+s[2]+'. '+s[3])}"><div class="e">${s[0]}</div><b>${s[1]}</b><span>📍 ${s[2]}</span><p>${s[3]}</p></button>`).join('');
+
+/* ================= MÁQUINA DEL TIEMPO ================= */
+let TMI=0;
+function tm(i,talk){TMI=Math.max(0,Math.min(TM.length-1,i));const t=TM[TMI];$('#tmR').value=TMI;$('#tmN').textContent=`${TMI+1}/${TM.length}`;
+ const s=$('#tmS');s.className='tm-screen '+t[0];
+ s.innerHTML=`<span class="tm-year ${t[0]}">${t[1]}</span><div class="tm-emo pop">${t[2]}</div><div class="tm-txt">${esc(t[3])} ${spk(t[3],0,'sm')}</div><div class="tm-es">🇪🇸 ${esc(t[4])}</div>`;
+ $('#tmP').disabled=TMI==0;$('#tmX').disabled=TMI==TM.length-1;if(talk)say(t[3]);}
+$('#tmR').oninput=e=>tm(+e.target.value);$('#tmR').onchange=e=>tm(+e.target.value,1);
+$('#tmP').onclick=()=>tm(TMI-1,1);$('#tmX').onclick=()=>tm(TMI+1,1);tm(0);
+
+/* ================= ESCENAS ================= */
+const NIC={paleo:{0:'🕳️',2:'⛺',8:'🦌'},neo:{0:'🛖',1:'🏡'},metal:{0:'🧱',1:'🏘️'}};
+function scene(box){const k=box.dataset.scene,S=SCENES[k];
+ box.innerHTML=`<div class="scene-wrap"><svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">${S.bg}${S.hs.map((h,i)=>{const r=Math.max(17,h[3]*.72);return `<g class="hs${ST.scn[k].includes(i)?' found':''}" data-i="${i}" tabindex="0" role="button" aria-label="Descubrir ${i+1}"><circle class="ring" cx="${h[0]}" cy="${h[1]}" r="${r}"/>${h[2]?`<text x="${h[0]}" y="${h[1]}" font-size="${h[3]}" text-anchor="middle" dominant-baseline="central">${h[2]}</text>`:''}<g class="chk"><circle cx="${h[0]+r*.72}" cy="${h[1]-r*.72}" r="7" fill="#52B788" stroke="#fff" stroke-width="2"/><path d="M${h[0]+r*.72-3} ${h[1]-r*.72} l2 2.5 l4 -4.5" stroke="#fff" stroke-width="2" fill="none"/></g></g>`;}).join('')}</svg></div>
+ <div class="sinfo"><span class="e">👆</span><p>Toca un círculo amarillo.</p></div><div class="sprog"><span class="n"></span><div class="b"><div></div></div></div><div class="sdone" hidden>🏅 ¡Escena completada! Ya sabes cómo vivían. 👏</div>`;
+ const prog=()=>{const n=ST.scn[k].length,t=S.hs.length;box.querySelector('.sprog .n').textContent=`🔎 ${n}/${t}`;box.querySelector('.sprog .b div').style.width=(100*n/t)+'%';box.querySelector('.sdone').hidden=n<t;};
+ box.querySelectorAll('.hs').forEach(g=>{const f=()=>{const i=+g.dataset.i,h=S.hs[i];box.querySelectorAll('.hs').forEach(x=>x.classList.toggle('sel',x==g));
+  const inf=box.querySelector('.sinfo');inf.classList.remove('pop');void inf.offsetWidth;inf.classList.add('pop');
+  inf.innerHTML=`<span class="e">${h[2]||NIC[k][i]||'👀'}</span><div style="flex:1"><p>${bold(h[4])}</p><small>🇪🇸 ${esc(h[5])}</small></div>${spk(h[4],0,'sm')}`;
+  say(plain(h[4]));
+  if(!ST.scn[k].includes(i)){ST.scn[k].push(i);save();g.classList.add('found');sfxTap();if(ST.scn[k].length==S.hs.length){sfxWin();confetti(30);}}prog();};
+  g.onclick=f;g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f();}};});
+ prog();}
+$$('[data-scene]').forEach(scene);
+
+/* ================= MAPAS MENTALES ================= */
+$$('[data-mm]').forEach(box=>{const [t,c,brs]=MM[box.dataset.mm];
+ box.innerHTML=`<span class="mmc" style="background:${c}">${t}</span><div class="mmbs">${brs.map(([h,bc,ls])=>`<div class="mmb" style="--bc:${bc}"><h4>${h}</h4>${ls.map(l=>`<button class="leaf" data-en="${esc(l[1])}" data-es="${esc(l[2])}">${l[0]} ${esc(l[1])}</button>`).join('')}</div>`).join('')}</div><div class="mminfo">👆 Toca una palabra para oírla y traducirla</div>`;
+ box.querySelectorAll('.leaf').forEach(b=>b.onclick=()=>{box.querySelectorAll('.leaf').forEach(x=>x.classList.toggle('on',x==b));say(b.dataset.en);box.querySelector('.mminfo').innerHTML=`${esc(b.dataset.en)} <span style="color:#999">=</span> ${b.dataset.es?'🇪🇸 '+esc(b.dataset.es):''}`;});});
+
+/* ================= HUMANOS / METALES / PVN / VENN ================= */
+$('#hum').innerHTML=HUM.map((h,i)=>`<button data-i="${i}"><span class="ic">${h[1]}</span><span class="fig" style="font-size:${h[2]}rem">🧍</span>${h[0].replace('Homo ','Homo<br>')}</button>`).join('');
+$$('#hum button').forEach(b=>b.onclick=()=>{$$('#hum button').forEach(x=>x.classList.toggle('on',x==b));const h=HUM[+b.dataset.i];say(h[0]);$('#humDet').innerHTML=`${h[1]} ${h[0]} ${spk(h[0]+'. '+h[3],0,'sm')}<small>${b.dataset.i*1+1}º · ${esc(h[3])}</small>`;});
+$('#forge').innerHTML=METALS.map((m,i)=>(i?'<span class="ar">➡️</span>':'')+`<button class="ingot" data-i="${i}"><i style="background:${m[2]}"></i>${m[0]}</button>`).join('');
+$$('#forge .ingot').forEach(b=>b.onclick=()=>{$$('#forge .ingot').forEach(x=>x.classList.toggle('on',x==b));const m=METALS[+b.dataset.i];say(m[0]);
+ $('#mDet').innerHTML=`${['1º','2º','3º'][b.dataset.i]} ${m[0]} ${spk(m[0]+'. '+m[4],0,'sm')}<small>🇪🇸 ${m[1]} · ${esc(m[4])}</small><div class="meter">${[1,2,3].map(n=>`<span class="${n<=m[3]?'on':''}"></span>`).join('')}</div><small style="margin-top:2px">💪 strength</small>`;});
+let PV='paleo';
+function pvn(){$('#pvn').innerHTML=PVN.map(r=>`<div><span class="ic">${r[0]}</span><span><b>${r[1]}</b><span class="v">${esc(PV=='paleo'?r[2]:r[3])}</span></span></div>`).join('');}
+$$('#sw button').forEach(b=>b.onclick=()=>{PV=b.dataset.v;$$('#sw button').forEach(x=>x.classList.toggle('on',x==b));pvn();say(PV=='paleo'?'Paleolithic':'Neolithic');});pvn();
+function vennInit(){['#vA','#vB','#vC'].forEach(z=>$(z).innerHTML='');$('#vtxt').textContent='';
+ $('#vw').innerHTML=VENN.map((v,i)=>`<button class="chip" data-i="${i}">${v[0]}</button>`).join('')+'<button class="chip" id="vreset">🔄 Reiniciar</button>';
+ $$('#vw .chip[data-i]').forEach(b=>b.onclick=()=>{const v=VENN[+b.dataset.i];b.remove();$('#v'+v[1]).insertAdjacentHTML('beforeend',`<span class="tag">${v[0]}</span>`);$('#vtxt').textContent='💬 '+v[2];say(v[0]);sfxTap();if(!$('#vw .chip[data-i]')){sfxWin();confetti(18);}});
+ $('#vreset').onclick=vennInit;}
+vennInit();
+
+/* ================= MINI ACTIVIDADES ================= */
+function mini(box,items,title){let i=0,ok=0,list=shuf(items);
+ const draw=()=>{if(i>=list.length){box.innerHTML=`<div class="mini-end"><div class="big">${ok==list.length?'🏆':'👍'}</div><p class="qq">${ok} / ${list.length}</p><button class="btn alt">🔄 Otra vez</button></div>`;box.querySelector('button').onclick=()=>{i=0;ok=0;list=shuf(items);draw();};if(ok==list.length)confetti(20);return;}
+  const it=list[i],opts=shuf([it[3],...shuf(grpOf(it[3]).filter(w=>w!=it[3])).slice(0,3)]);
+  box.innerHTML=`<div class="mini-top"><span>${i+1}/${list.length}</span><span>✅ ${ok}</span></div><div class="emo">${it[1]}</div><p class="qq">${esc(it[2])} ${spk(it[2],0,'sm')}</p><div class="tiles">${opts.map(w=>`<button class="tile" data-w="${w}"><span>${TILE[w]}</span>${w}</button>`).join('')}</div>`;
+  box.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const good=b.dataset.w==it[3];box.querySelectorAll('.tile').forEach(x=>{x.disabled=true;if(x.dataset.w==it[3])x.classList.add('good');});if(!good)b.classList.add('bad');
+   if(good){ok++;sfxOk();}else sfxKo();say(it[3]);setTimeout(()=>{i++;draw();},1300);});};
+ draw();}
+mini($('#miniP'),NEED.filter(n=>['spear','needle','knife','stones','harpoon'].includes(n[3])));
+mini($('#miniJ'),NEED.filter(n=>['soldier','farmer','metalworker','trader'].includes(n[3])));
+
+/* ================= TARJETAS ================= */
+let FCF='all',FCL=[],FCI=0;
+const FCOL={time:'#7B68AE',paleo:'#2E8B8B',neo:'#3E9E6E',metal:'#C46A2E',sites:'#E85D75'};
+$('#fcF').innerHTML=[['all','🎲 Todas'],['todo','🔁 Por repasar'],...Object.entries(CATS)].map(([v,n])=>`<button class="chip${v==FCF?' on':''}" data-v="${v}">${n}</button>`).join('');
+$$('#fcF .chip').forEach(b=>b.onclick=()=>{FCF=b.dataset.v;$$('#fcF .chip').forEach(x=>x.classList.toggle('on',x==b));fcBuild();});
+function fcBuild(sh){FCL=VOC.filter(v=>FCF=='all'||(FCF=='todo'?!ST.known.includes(v[0]):v[3]==FCF));if(sh)FCL=shuf(FCL);FCI=0;fcShow();}
+function fcShow(){const fc=$('#fc');fc.classList.remove('flip');const n=ST.known.length;$('#fcKnown').textContent=`✅ Sabes ${n} de ${VOC.length} palabras`;
+ if(!FCL.length){$('#fcFront').innerHTML='<div class="e">🎉</div><div class="w" style="font-size:1.3rem">¡No te queda ninguna por repasar!</div>';$('#fcBack').innerHTML='';$('#fcN').textContent='0/0';fc.style.setProperty('--fc','#52B788');return;}
+ const v=FCL[FCI];fc.style.setProperty('--fc',FCOL[v[3]]);
+ $('#fcFront').innerHTML=`${ST.known.includes(v[0])?'<span class="fc-k">✅</span>':''}<div class="e">${v[4]}</div><div class="w">${esc(v[0])}</div>${spk(v[0])}<div class="fc-hint">👆 toca para ver qué significa</div>`;
+ $('#fcBack').innerHTML=`<div class="w">🇪🇸 ${esc(v[1])}</div><p>${esc(v[2].replace('___','…'))}</p><p style="opacity:.8;font-size:.85rem!important">${CATS[v[3]]}</p>`;
+ $('#fcN').textContent=`${FCI+1}/${FCL.length}`;}
+$('#fc').onclick=e=>{if(e.target.closest('[data-say]'))return;const fc=$('#fc');fc.classList.toggle('flip');if(!fc.classList.contains('flip')&&FCL[FCI])say(FCL[FCI][0]);};
+const fcMove=d=>{if(!FCL.length)return;FCI=(FCI+d+FCL.length)%FCL.length;fcShow();if(FCL[FCI])say(FCL[FCI][0]);};
+$('#fcPrev').onclick=()=>fcMove(-1);$('#fcNext').onclick=()=>fcMove(1);
+$('#fcK').onclick=()=>{const v=FCL[FCI];if(!v)return;if(!ST.known.includes(v[0])){ST.known.push(v[0]);save();sfxOk();}if(FCF=='todo'){FCL.splice(FCI,1);if(FCI>=FCL.length)FCI=0;fcShow();}else fcMove(1);};
+$('#fcR').onclick=()=>{const v=FCL[FCI];if(!v)return;ST.known=ST.known.filter(w=>w!=v[0]);save();fcMove(1);};
+$('#fcS').onclick=()=>fcBuild(1);
+let tx=null;$('#fc').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});$('#fc').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50){e.preventDefault();fcMove(dx<0?1:-1);}});
+fcBuild();
+
+/* ================= MEDALLAS / DATOS ================= */
+const medal=(a,t)=>{if(t<5)return['m-none','❔','Juega más'];const p=a/t;return p>=.9?['m-iron','⚔️','Hierro']:p>=.7?['m-bronze','🥉','Bronce']:['m-stone','🪨','Piedra'];};
+function drawStats(){$('#pbs').innerHTML=Object.entries(ST.k).map(([k,[a,t]])=>{const p=t?Math.round(100*a/t):0,m=medal(a,t);return `<div class="trow"><div class="medal sm ${m[0]}">${m[1]}</div><div class="info"><b>${CATS[k]}</b> <small>· ${t?`${p}% (${a}/${t}) · Medalla de ${m[2]}`:'sin datos'}</small><div class="b"><div style="width:${p}%"></div></div></div></div>`}).join('');
+ const sc=k=>ST.scn[k].length,st=k=>SCENES[k].hs.length;
+ const B=[['🦴','Escena Paleolithic',`${sc('paleo')}/${st('paleo')}`,sc('paleo')==st('paleo')],['🌾','Escena Neolithic',`${sc('neo')}/${st('neo')}`,sc('neo')==st('neo')],['⚔️','Escena Metal Ages',`${sc('metal')}/${st('metal')}`,sc('metal')==st('metal')],['🗺️','Yacimientos del mapa',`${ST.map.length}/${MSITES.length}`,ST.map.length==MSITES.length],['🃏','Palabras que sé',`${ST.known.length}/${VOC.length}`,ST.known.length==VOC.length],['🏆','Mejor puntuación',ST.best||0,ST.best>=30],['🔥','Mejor racha',ST.bs||0,ST.bs>=10]];
+ $('#bdg').innerHTML=B.map(b=>`<div class="badge${b[3]?' done':''}"><div class="e">${b[0]}</div><b>${b[2]}</b><small>${b[1]}</small></div>`).join('');
+ $('#stTot').textContent=`Preguntas respondidas: ${ST.tot} · Aciertos: ${ST.tot?Math.round(100*ST.ok/ST.tot):0}%`;}
+$('#reset').onclick=()=>{if(confirm('¿Seguro que quieres borrar tus estadísticas y descubrimientos?')){ST=S0();save();chips();drawStats();$$('[data-scene]').forEach(scene);fcBuild();}};
+
+/* ================= CONFIGURACIÓN DEL RETO ================= */
+const MODES=[['mix','🎲','Mezcla','Un poco de todo'],['quiz','🔘','Elige','4 respuestas'],['tf','👍','True or false','¿Verdadero o falso?'],['class','🕰️','¿Qué periodo?','Paleo, Neo o Metales'],['need','🧰','¿Qué necesitas?','Herramientas y oficios'],['order','📅','Ordena','Del más antiguo al más reciente'],['map','🗺️','Mapa','Toca el sitio correcto'],['type','✏️','Escribe','La palabra en inglés'],['listen','🎧','Dictado','Escucha y escribe']];
+const TPS=[['all','🎲 Todo'],['time','🕰️ Timeline'],['paleo','🦴 Paleolithic'],['neo','🌾 Neolithic'],['metal','⚔️ Metal Ages'],['sites','🗺️ Spain & sites']];
+const AVAIL={class:['all','paleo','neo','metal'],need:['all','paleo','neo','metal'],order:['all','time','paleo','metal'],map:['all','sites']};
+let M='mix',N=10,TP='all';
+$('#modes').innerHTML=MODES.map(([v,e,n,d])=>`<button class="mtile${v==M?' on':''}" data-v="${v}"><span class="e">${e}</span><b>${n}</b><small>${d}</small></button>`).join('');
+$$('#modes .mtile').forEach(b=>b.onclick=()=>{M=b.dataset.v;$$('#modes .mtile').forEach(x=>x.classList.toggle('on',x==b));note();});
+$('#tps').innerHTML=TPS.map(([v,n])=>`<button class="chip${v==TP?' on':''}" data-v="${v}">${n}</button>`).join('');
+$$('#tps .chip').forEach(b=>b.onclick=()=>{TP=b.dataset.v;$$('#tps .chip').forEach(x=>x.classList.toggle('on',x==b));note();});
+$('#mn').onclick=()=>{N=Math.max(5,N-5);$('#nq').textContent=N};$('#mp').onclick=()=>{N=Math.min(30,N+5);$('#nq').textContent=N};
+function note(){const ok=!AVAIL[M]||AVAIL[M].includes(TP);const n=$('#mnote');n.hidden=ok;
+ if(!ok)n.innerHTML=`ℹ️ «${MODES.find(x=>x[0]==M)[2]}» no tiene preguntas de <b>${TPS.find(x=>x[0]==TP)[1]}</b>. Te pondré preguntas de «Elige» y «True or false» de ese tema.`;}
+voiceUI();
+
+/* ================= GENERADORES ================= */
+const decks={};let USED={};
+function draw(name,arr,f){const k=name+'|'+TP;let d=decks[k];if(!d||!d.length){d=decks[k]=shuf(arr.filter(f));}return d.pop();}
+const inTP=c=>TP=='all'||c==TP;
+const G={
+ quiz(){const x=draw('quiz',QZ,q=>inTP(q[0]));if(!x)return null;return{m:'quiz',c:x[0],e:x[1],q:x[2],a:x[3],opts:shuf([x[3],...x[4]]),ex:x[5],pg:x[6],disp:x[2]+' → '+x[3]};},
+ tf(){const x=draw('tf',TF,q=>inTP(q[0]));if(!x)return null;return{m:'tf',c:x[0],e:x[1],s:x[2],a:!!x[3],ex:x[4],disp:x[2]+' → '+(x[3]?'True':'False')};},
+ class(){if(!AVAIL.class.includes(TP))return null;const x=draw('cls',CL,i=>inTP(i[2]));if(!x)return null;return{m:'class',c:x[2],e:x[0],w:x[1],ex:x[3],disp:x[1]+' → '+PN[x[2]]};},
+ need(){if(!AVAIL.need.includes(TP))return null;const x=draw('need',NEED,i=>inTP(i[0]));if(!x)return null;const opts=shuf([x[3],...shuf(grpOf(x[3]).filter(w=>w!=x[3])).slice(0,3)]);return{m:'need',c:x[0],e:x[1],q:x[2],a:x[3],opts,ex:x[4],disp:x[2]+' → '+x[3]};},
+ order(){if(!AVAIL.order.includes(TP))return null;let kind=TP=='paleo'?'hum':TP=='metal'?'met':TP=='time'?'ev':pick(['ev','ev','ev','hum','met']);
+  if(kind!='ev'){if(USED[kind]){if(TP!='all')return null;kind='ev';}else USED[kind]=1;}
+  if(kind=='hum')return{m:'order',c:'paleo',title:'Put the types of humans in order.',items:HUM.map(h=>h[0]),ex:'habilis → erectus → neanderthalensis → sapiens (our species).',disp:HUM.map(h=>h[0]).join(' → ')};
+  if(kind=='met')return{m:'order',c:'metal',title:'Which metals did people use first? Put them in order.',items:['copper','bronze','iron'],ex:'People first used copper, then bronze, then iron.',disp:'copper → bronze → iron'};
+  const n=Math.random()<.5?3:4,st=shuf([0,1,2,3,4]).slice(0,n).sort((a,b)=>a-b),its=st.map(s=>pick(EVS[s][0]));
+  return{m:'order',c:'time',title:'Put these events in order.',items:its,ex:st.map((s,i)=>`${i+1}. ${esc(its[i])} <i style="opacity:.7">(${EVS[s][1]})</i>`).join('<br>'),disp:its.join(' → ')};},
+ map(){if(!AVAIL.map.includes(TP))return null;const k=draw('map',['alt','men','gui','sor','alt','men','gui','sor','ce','ib','ce','ib'].map(x=>[x]),()=>1)[0];
+  if(k=='ce'||k=='ib')return{m:'map',c:'sites',kind:'zone',z:k,q:`Tap the area where the ${k=='ce'?'Celts':'Iberians'} lived.`,ex:'The Celts lived in the north and west. The Iberians lived in the south and east.',disp:(k=='ce'?'Celts':'Iberians')+' → '+(k=='ce'?'north and west':'south and east')};
+  const s=MSITES.find(x=>x[0]==k),others=shuf(MSITES.filter(x=>x[0]!=k)).slice(0,3),cand=shuf([s,...others]);
+  return{m:'map',c:'sites',kind:'pin',id:k,cand:cand.map(x=>x[0]),q:`Where is the ${s[1]}?`,hint:s[6],ex:`The ${s[1]} is in ${s[6]}. ${s[7]}`,disp:`${s[1]} → ${s[6]}`};},
+ type(){const x=draw('type',VOC,v=>v[6]!='nt'&&inTP(v[3]));if(!x)return null;return{m:'type',c:x[3],w:x[0],alt:x[5]||[],def:x[2],es:x[1],e:x[4],disp:x[2].replace('___','…')+' → '+x[0]};},
+ listen(){if(!HAS_TTS)return null;const x=draw('listen',VOC,v=>inTP(v[3]));if(!x)return null;return{m:'listen',c:x[3],w:x[0],alt:x[5]||[],es:x[1],def:x[2],e:x[4],disp:'🎧 '+x[0]};}
+};
+const MIXW=['quiz','quiz','tf','tf','class','class','need','need','order','map','type','type','listen'];
+function mk(m){const tries=m=='mix'?[pick(MIXW),pick(MIXW),'quiz','tf']:[m,...shuf(['quiz','tf'])];for(const t of tries){const q=G[t]();if(q)return q;}return G.quiz();}
+const build=()=>{USED={};return Array.from({length:N},()=>mk(M));};
+
+/* ================= PARTIDA ================= */
+let S;
+function start(list){S={qs:list,i:0,pts:0,ok:0,st:0,miss:[],res:[]};$('#setup').hidden=$('#res').hidden=true;$('#game').hidden=false;$('#snd').textContent=SND?'🔔':'🔕';show();window.scrollTo({top:$('#game').offsetTop-10});}
+$('#go').onclick=()=>{AC=AC||null;start(build());};
+$('#quit').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}closeSheet();$('#game').hidden=true;$('#setup').hidden=false;};
+$('#snd').onclick=()=>{SND=!SND;localStorage.setItem('prehistory4_snd',SND?'1':'0');$('#snd').textContent=SND?'🔔':'🔕';if(SND)sfxTap();};
+function trail(){$('#trail').innerHTML=S.qs.map((_,i)=>{const r=S.res[i];return `<span class="${r===1?'ok':r===0?'ko':i==S.i?'cur':''}">${r===1?'✓':r===0?'✗':''}</span>`;}).join('');}
+function show(){const q=S.qs[S.i];S.lock=0;closeSheet();$('#prog').textContent=`${S.i+1}/${S.qs.length}`;$('#pts').textContent=`⭐ ${S.pts} pts`;
+ const sk=$('#strk');sk.hidden=S.st<2;sk.textContent=`🔥 ${S.st}`;trail();
+ const qa=$('#qa');qa.className='card';qa.style.borderColor='';
+ ({quiz:quizQ,tf:tfQ,class:classQ,need:needQ,order:orderQ,map:mapQ,type:typeQ,listen:listenQ})[q.m](q,qa);}
+const tag=q=>`<p class="cap" style="margin:0 0 2px;color:${PCOL[q.c]}">${CATS[q.c]}</p>`;
+function tiles(box,opts,lab,correct,given){opts.forEach(o=>{const b=document.createElement('button');b.className='tile';b.dataset.v=o;b.innerHTML=lab(o);b.onclick=()=>{if(S.lock)return;box.querySelectorAll('.tile').forEach(x=>{x.disabled=true;if(x.dataset.v==correct)x.classList.add('good');});const ok=o==correct;if(!ok)b.classList.add('bad');fin(ok,given(o));};box.appendChild(b);});}
+function quizQ(q,a){const long=q.opts.some(o=>o.length>24);a.innerHTML=`${tag(q)}<div class="emo">${q.e}</div><div class="qq">${esc(q.q)} ${spk(q.q,0,'sm')}</div><div class="tiles qtiles${long?' one':''}" id="o"></div>`;
+ tiles($('#o'),q.opts,o=>esc(o),q.a,o=>o);}
+function tfQ(q,a){a.innerHTML=`${tag(q)}<div class="emo">${q.e}</div><div class="qq">${esc(q.s)} ${spk(q.s,0,'sm')}</div><div class="tfb" id="o"></div>`;
+ tiles($('#o'),['T','F'],o=>o=='T'?'<span>👍</span>TRUE':'<span>👎</span>FALSE',q.a?'T':'F',o=>o=='T'?'True':'False');}
+function classQ(q,a){a.innerHTML=`<p class="cap" style="margin:0">🕰️ Which period is it from?</p><div class="emo">${q.e}</div><div class="qq">${esc(q.w)} ${spk(q.w,0,'sm')}</div><div class="ptiles" id="o"></div>`;
+ tiles($('#o'),['paleo','neo','metal'],o=>`<span>${PE[o]}</span>${PN[o]}`,q.c,o=>PN[o]);}
+function needQ(q,a){a.innerHTML=`${tag(q)}<div class="emo" style="font-size:3.4rem">${q.e}</div><div class="qq">${esc(q.q)} ${spk(q.q,0,'sm')}</div><div class="tiles" id="o"></div>`;
+ tiles($('#o'),q.opts,o=>`<span>${TILE[o]}</span>${o}`,q.a,o=>o);}
+function orderQ(q,a){const idx=shuf(q.items.map((_,i)=>i));let sel=[];
+ a.innerHTML=`${tag(q)}<div class="qq">📅 ${esc(q.title)}</div><div class="ordw"><span class="top">⬆️ the oldest</span><ol class="ord" id="seq"></ol><span class="bot">⬇️ the most recent</span></div><div class="tiles qtiles one" id="o"></div><div class="fl center" style="margin-top:10px"><button class="btn ghost" id="undo">↩️ Deshacer</button></div>`;
+ const o=$('#o');
+ const paint=()=>{$('#seq').innerHTML=q.items.map((_,k)=>sel[k]!=null?`<li>${esc(q.items[sel[k]])}</li>`:`<li class="ph">${k==sel.length?'👆 toca el siguiente':''}</li>`).join('');
+  o.innerHTML='';idx.filter(i=>!sel.includes(i)).forEach(i=>{const b=document.createElement('button');b.className='tile';b.textContent=q.items[i];b.onclick=()=>{if(S.lock)return;sel.push(i);sfxTap();paint();if(sel.length==q.items.length)check();};o.appendChild(b);});};
+ const check=()=>{const ok=sel.every((v,k)=>v==k);$$('#seq li').forEach((li,k)=>li.classList.add(sel[k]==k?'good':'bad'));$('#undo').disabled=true;fin(ok,sel.map(i=>q.items[i]).join(' → '));};
+ $('#undo').onclick=()=>{if(S.lock||!sel.length)return;sel.pop();paint();};paint();}
+function mapQ(q,a){
+ if(q.kind=='zone'){a.innerHTML=`${tag(q)}<div class="qq">🗺️ ${esc(q.q)} ${spk(q.q,0,'sm')}</div><div class="map">${mapSVG({zones:1,zq:1})}</div>`;
+  a.querySelectorAll('[data-z]').forEach(p=>p.onclick=()=>{if(S.lock)return;const ok=p.dataset.z==q.z;a.querySelectorAll('[data-z]').forEach(x=>x.classList.add(x.dataset.z==q.z?'good':'bad'));fin(ok,p.dataset.z=='ce'?'north and west':'south and east');});return;}
+ a.innerHTML=`${tag(q)}<div class="qq">🗺️ ${esc(q.q)} ${spk(q.q,0,'sm')}</div><div class="map">${mapSVG({markers:q.cand.map((id,i)=>{const s=MSITES.find(x=>x[0]==id);return{id,lon:s[2],lat:s[3],cls:'q',n:i+1,r:14};})})}</div><p class="cap">Toca uno de los puntos morados.</p>`;
+ a.querySelectorAll('.mk').forEach(g=>g.onclick=()=>{if(S.lock)return;const ok=g.dataset.id==q.id;a.querySelectorAll('.mk').forEach(x=>{if(x.dataset.id==q.id)x.classList.add('good');});if(!ok)g.classList.add('bad');const s=MSITES.find(x=>x[0]==g.dataset.id);fin(ok,`${s[1]} (${s[6]})`);});}
+const pattern=w=>w.split('').map((c,i)=>i==0?c.toLowerCase():c==' '?'&nbsp;&nbsp;':'_').join(' ');
+const match=(v,q)=>{const t=nz(v),opts=[q.w,...q.alt].map(nz);return opts.some(x=>t==x||t==x+'s'||t+'s'==x||t==x+'es');};
+const inputBox=ph=>`<input type="text" id="ans" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="${ph}"><button class="btn" id="ok">Comprobar ✔️</button>`;
+function wire(q){const go=()=>{const v=$('#ans').value;if(!v.trim()||S.lock)return;const ok=match(v,q);$('#ans').classList.add(ok?'good':'bad');fin(ok,v.trim());};$('#ok').onclick=go;$('#ans').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();e.stopPropagation();go();}};setTimeout(()=>$('#ans')&&$('#ans').focus({preventScroll:true}),50);}
+function typeQ(q,a){a.innerHTML=`${tag(q)}<p class="cap" style="margin:0">✏️ Write the word in English</p><div class="emo">${q.e}</div><div class="qq">“${esc(q.def.replace('___','…'))}”</div><div class="pat">${pattern(q.w)}</div><p class="hint" id="hint"></p><div class="fl center"><button class="chip" id="hb">💡 Pista en español</button></div>${inputBox('Write it in English…')}`;
+ $('#hb').onclick=()=>{$('#hint').textContent='🇪🇸 '+q.es;$('#hb').disabled=true;};wire(q);}
+function listenQ(q,a){a.innerHTML=`${tag(q)}<p class="cap" style="margin:0">🎧 Listen and write the word</p><div class="lsn">${spk(q.w)}${spk(q.w,1)}</div><div class="pat">${pattern(q.w)}</div>${inputBox('Write what you hear…')}`;setTimeout(()=>say(q.w),250);wire(q);}
+function explain(q){const pg=q.pg?` <span class="pg">📖 p. ${q.pg}</span>`:'';
+ if(q.m=='type'||q.m=='listen')return `${q.e} <b>${esc(q.w)}</b> = 🇪🇸 ${esc(q.es)}<br>${esc(q.def.replace('___','…'))}`;
+ if(q.m=='order')return q.ex;
+ if(q.m=='class')return `${q.e} <b>${esc(q.w)}</b> → ${PE[q.c]} <b>${PN[q.c]}</b>. ${esc(q.ex)}`;
+ if(q.m=='tf')return `It's <b>${q.a?'TRUE':'FALSE'}</b>. ${esc(q.ex)}`;
+ return esc(q.ex)+pg;}
+const answerOf=q=>q.m=='quiz'||q.m=='need'?q.a:q.m=='tf'?(q.a?'True':'False'):q.m=='class'?PN[q.c]:q.m=='order'?q.items.join(' → '):q.m=='map'?(q.kind=='zone'?(q.z=='ce'?'north and west':'south and east'):MSITES.find(x=>x[0]==q.id)[1]+' ('+q.hint+')'):q.w;
+const OKT=['¡Correcto!','¡Muy bien!','¡Genial!','¡Eso es!','¡Bravo!'],OKE=['🎉','🤩','💪','🦣','🌟','🙌'];
+function fin(ok,given){if(S.lock)return;S.lock=1;const q=S.qs[S.i];
+ if(ok){S.pts+=3;S.ok++;S.st++;ST.ok++;if(S.st>ST.bs)ST.bs=S.st;}else{S.st=0;S.miss.push(q);}
+ S.res[S.i]=ok?1:0;ST.tot++;ST.k[q.c][1]++;if(ok)ST.k[q.c][0]++;save();chips();
+ $('#pts').textContent=`⭐ ${S.pts} pts`;const sk=$('#strk');sk.hidden=S.st<2;sk.textContent=`🔥 ${S.st}`;trail();
+ const inp=$('#ans');if(inp)inp.disabled=true;const okb=$('#ok');if(okb)okb.disabled=true;
+ const qa=$('#qa');qa.classList.add(ok?'qok':'qko');if(!ok){qa.classList.remove('shake');void qa.offsetWidth;qa.classList.add('shake');}
+ qa.insertAdjacentHTML('beforeend',`<div class="stamp" aria-hidden="true">${ok?'✅':'❌'}</div>`);
+ if(ok){sfxOk();confetti(S.st>=3?30:20);}else sfxKo();
+ const sh=$('#sheet');sh.className='sheet '+(ok?'ok':'ko');
+ $('#shE').textContent=ok?pick(OKE):'🤔';$('#shT').textContent=ok?pick(OKT):'¡Uy, no era esa!';
+ $('#shS').textContent=ok?`+3 puntos${S.st>=3?` · 🔥 ¡${S.st} seguidas!`:''}`:'No pasa nada: así se aprende 👇';
+ const exTxt=explain(q);
+ $('#shB').innerHTML=`${given!=null?`<div class="sh-ans">${ok?'✅':'❌'} Tu respuesta: <b>${esc(given)}</b></div>`:''}${!ok?`<div class="sh-ans">👉 La correcta: <b>${esc(answerOf(q))}</b></div>`:''}<div class="sh-ex">${exTxt} ${spk(plain(exTxt.replace(/<br>/g,'. ')),0,'sm')}</div>`;
+ $('#nx').textContent=S.i+1<S.qs.length?(ok?'¡Siguiente! ➡️':'Entendido, siguiente ➡️'):'Ver resultado 🏁';
+ sh.hidden=false;S.openAt=Date.now();
+ requestAnimationFrame(()=>{const h=sh.offsetHeight;document.body.style.paddingBottom=(h+16)+'px';const r=qa.getBoundingClientRect(),lim=innerHeight-h-12;if(r.bottom>lim)window.scrollBy({top:Math.min(r.bottom-lim,r.top-8),behavior:'smooth'});});
+ setTimeout(()=>$('#nx').focus({preventScroll:true}),60);}
+function closeSheet(){const sh=$('#sheet');if(sh)sh.hidden=true;document.body.style.paddingBottom='';}
+$('#nx').onclick=()=>{if(!S)return;closeSheet();S.i++;S.i<S.qs.length?show():end();};
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&!$('#sheet').hidden&&Date.now()-S.openAt>350){e.preventDefault();$('#nx').click();}});
+function end(){closeSheet();$('#game').hidden=true;const r=$('#res');r.hidden=false;const rec=S.pts>ST.best&&S.pts>0;if(S.pts>ST.best)ST.best=S.pts;save();chips();
+ const pc=S.ok/S.qs.length,m=pc>=.9?['m-iron','⚔️','Medalla de Hierro','¡La más fuerte! Eres un experto en Prehistoria.']:pc>=.7?['m-bronze','🥉','Medalla de Bronce','¡Muy bien! Ya casi lo dominas.']:pc>=.4?['m-stone','🪨','Medalla de Piedra','¡Buen comienzo! Repasa los fallos y vuelve a intentarlo.']:['m-none','💪','¡Sigue practicando!','Mira la parte de Aprender y vuelve a probar.'];
+ const byC={};S.qs.forEach((q,i)=>{byC[q.c]=byC[q.c]||[0,0];byC[q.c][1]++;if(S.res[i])byC[q.c][0]++;});
+ r.innerHTML=`<div class="medal ${m[0]}">${m[1]}</div><div class="mname">${m[2]}</div><p style="font-weight:700;color:#888;margin:4px 0">${m[3]}</p><div class="n">${S.pts}</div><p style="margin:0">puntos · ${S.ok} de ${S.qs.length} aciertos</p>${rec?'<p><b>🏆 ¡Nuevo récord!</b></p>':''}
+ <div class="restrail">${S.res.map((x,i)=>`<span class="${x?'ok':'ko'}" style="animation-delay:${i*.05}s">${x?'✓':'✗'}</span>`).join('')}</div>
+ <div class="fl center" style="gap:6px;margin-bottom:10px">${Object.entries(byC).map(([c,[a,t]])=>`<span class="chip" style="cursor:default">${CATS[c]}: ${a}/${t}</span>`).join('')}</div>
+ ${S.miss.length?`<p class="lbl">📋 Repasa tus fallos:</p><div class="miss">${S.miss.map(q=>'❌ '+esc(q.disp)).join('<br>')}</div>`:''}
+ <div class="fl center"><button class="btn" id="again">🔄 Jugar de nuevo</button>${S.miss.length?'<button class="btn alt" id="retry">🎯 Repasar fallos</button>':''}<button class="btn ghost" id="chg">⚙️ Cambiar ajustes</button></div>`;
+ if(pc>=.7){sfxWin();confetti(40);}
+ $('#again').onclick=()=>start(build());
+ if(S.miss.length)$('#retry').onclick=()=>start(S.miss.map(q=>q.opts?{...q,opts:shuf(q.opts)}:q.cand?{...q,cand:shuf(q.cand)}:{...q}));
+ $('#chg').onclick=()=>{r.hidden=true;$('#setup').hidden=false;};window.scrollTo({top:r.offsetTop-10,behavior:'smooth'});}
+chips();
+
+</script>
+</body>
+</html>
